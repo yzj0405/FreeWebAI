@@ -1,0 +1,34 @@
+{
+  "checks": [
+    {
+      "name": "cargo check (src-tauri, 守卫+导航重发+时序补强后复检)",
+      "result": "passed",
+      "note": "退出码0，增量2.39s"
+    },
+    {
+      "name": "cargo build (src-tauri, debug 完整链接)",
+      "result": "passed",
+      "note": "Verify 阶段复跑，退出码0（16.36s），user32 FFI 符号链接正常"
+    },
+    {
+      "name": "npm run build (vue-tsc --noEmit + vite build)",
+      "result": "passed",
+      "note": "Verify 阶段复跑，退出码0（6.18s），1607 modules"
+    },
+    {
+      "name": "openspec validate --strict",
+      "result": "passed",
+      "note": "退出码0；tasks 12/12 完成"
+    },
+    {
+      "name": "应用级手测（Google 多轮问答 + Alt+Tab 续打 + 侧边栏动画 + 模型切换回归）",
+      "result": "not-run",
+      "note": "环境无 GUI 自动化手段；按已批准任务4.3条款记录原因并交由用户在归档确认前手测"
+    },
+    {
+      "name": "独立代码审查",
+      "result": "not-run",
+      "note": "hotfix 预设 review_mode=off 按配置跳过；Verify 整合审查由当前会话完成（结论见 verification-report.md）"
+    }
+  ]
+}

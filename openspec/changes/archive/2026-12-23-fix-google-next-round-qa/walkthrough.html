@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'"><title>Change walkthrough · 修复 Google 页面输入第一轮后无法继续下一轮问答的问题（纯浏览器正常），并顺带完成三项系统流畅度优化</title>
+<style>
+:root {
+  color-scheme: light dark;
+  --page: #fafbfc;
+  --ink: #202a35;
+  --muted: #566575;
+  --line: #dbe2e8;
+  --accent: #245b85;
+  --highlight: #edf3f7;
+  --hover: #e9eef3;
+  --code-bg: #edf0f4;
+  --code-ink: #263443;
+  --success: #236d4f;
+  --failure: #a83131;
+  --text: 15px;
+  --small: 13px;
+  --label: 12px;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --page: #181d23;
+    --ink: #e4eaf0;
+    --muted: #a4b1be;
+    --line: #35404b;
+    --accent: #94c6ec;
+    --highlight: #222e39;
+    --hover: #27323d;
+    --code-bg: #10161d;
+    --code-ink: #e0e8f0;
+    --success: #8ed8b5;
+    --failure: #ffb0a8;
+  }
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: var(--page);
+  color: var(--ink);
+  font: var(--text)/1.65 system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+main { max-width: 1040px; margin: auto; padding: 32px 32px 48px; }
+.eyebrow { color: var(--accent); font-size: var(--label); font-weight: 500; letter-spacing: .08em; }
+h1 { margin: 8px 0 12px; max-width: 32em; font-size: 28px; font-weight: 500; line-height: 1.4; letter-spacing: -.02em; overflow-wrap: anywhere; }
+h2 { margin: 0; font-size: 18px; font-weight: 500; line-height: 1.5; overflow-wrap: anywhere; }
+h3 { margin: 0 0 4px; color: var(--muted); font-size: var(--label); font-weight: 500; }
+p { margin: 0; white-space: pre-wrap; overflow-wrap: anywhere; }
+strong { font-weight: 500; }
+.meta { margin-bottom: 24px; color: var(--muted); font-size: var(--small); overflow-wrap: anywhere; }
+.meta p + p { margin-top: 2px; }
+article { padding: 20px 0 12px; border-top: 1px solid var(--line); }
+article header { display: flex; align-items: baseline; gap: 12px; margin-bottom: 12px; }
+.number { color: var(--muted); font: var(--label)/1.5 ui-monospace, Consolas, monospace; font-variant-numeric: tabular-nums; }
+.comparison { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 16px; }
+.comparison section { min-width: 0; padding: 12px; }
+.after { background: var(--highlight); border-radius: 4px; }
+.after h3 { color: var(--accent); }
+.reason { margin-top: 12px; font-size: var(--small); color: var(--muted); }
+.reason strong { margin-right: 8px; color: var(--ink); }
+summary { min-height: 44px; padding: 10px 4px; cursor: pointer; font-size: var(--small); font-weight: 500; border-radius: 4px; }
+summary:hover { background: var(--hover); }
+summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.count, .tag { color: var(--muted); font-size: var(--label); font-weight: 400; }
+.count { margin-left: 4px; font-variant-numeric: tabular-nums; }
+.file { min-width: 0; padding: 0 0 16px; scroll-margin-top: 20px; }
+.file:target { outline: 2px solid var(--accent); outline-offset: 4px; }
+.file-heading { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 8px; }
+.file-heading code { min-width: 0; font-size: var(--small); overflow-wrap: anywhere; }
+.tag { white-space: nowrap; }
+pre { margin: 8px 0 0; padding: 12px 16px; overflow: auto; background: var(--code-bg); color: var(--code-ink); border-radius: 4px; font: var(--small)/1.65 ui-monospace, Consolas, monospace; tab-size: 2; }
+footer { margin-top: 12px; padding-top: 20px; border-top: 1px solid var(--line); }
+footer h2 { margin-bottom: 8px; }
+.check { display: grid; grid-template-columns: 72px minmax(0, 1fr); gap: 12px; padding: 12px 0; border-bottom: 1px solid var(--line); }
+.status { padding-top: 2px; font-size: var(--label); font-weight: 500; }
+.passed { color: var(--success); }
+.failed { color: var(--failure); }
+.not-run, .unknown { color: var(--muted); }
+.check p { margin-top: 2px; color: var(--muted); font-size: var(--small); }
+.more { border-top: 1px solid var(--line); }
+.more > summary { padding-block: 12px; }
+.diagram { margin: 0; padding: 20px 0; border-top: 1px solid var(--line); }
+.diagram figcaption { margin-bottom: 12px; font-size: 18px; font-weight: 500; overflow-wrap: anywhere; }
+.diagram-svg { display: block; max-width: 100%; height: auto; margin: auto; overflow: visible; font: 13px system-ui, -apple-system, "Segoe UI", sans-serif; }
+.diagram-svg text { fill: var(--ink); }
+.diagram-edge { fill: none; stroke: var(--muted); stroke-width: 1.5; }
+.diagram-svg marker path { fill: var(--muted); }
+.diagram-edge-label { fill: var(--page); }
+.diagram-svg .diagram-edge-text { fill: var(--muted); font-size: 12px; }
+.diagram-node rect { fill: var(--page); stroke: var(--line); stroke-width: 1.5; }
+.diagram-node.modified rect { fill: var(--highlight); stroke: var(--accent); }
+.diagram-node.added rect { stroke: var(--success); }
+.diagram-node.deleted rect { stroke: var(--failure); stroke-dasharray: 4 3; }
+.diagram-svg .diagram-kind { fill: var(--muted); font-size: 11px; }
+.diagram-node[href] { cursor: pointer; }
+.diagram-node[href]:hover rect, .diagram-node[href]:focus-visible rect { stroke: var(--accent); stroke-width: 2.5; }
+.diagram-node[href]:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+.diagram-hint { margin-top: 12px; color: var(--muted); font-size: var(--small); text-align: center; }
+.diagram-comparison { display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1fr); gap: 16px; }
+.diagram-comparison > section { min-width: 0; padding: 12px; border: 1px solid var(--line); border-radius: 4px; }
+.diagram-comparison > section > h3 { margin-bottom: 12px; }
+.diagram-compact { display: none; }
+@media (max-width: 999px) {
+  .diagram-wide { display: none; }
+  .diagram-compact { display: block; }
+}
+@media (max-width: 640px) {
+  main { padding: 24px 16px 32px; }
+  h1 { font-size: 24px; }
+  .meta { margin-bottom: 20px; }
+  article { padding-top: 16px; }
+  article header { gap: 8px; }
+  .comparison { grid-template-columns: minmax(0, 1fr); gap: 4px; }
+  .check { grid-template-columns: 60px minmax(0, 1fr); gap: 8px; }
+  pre { padding: 12px; }
+  .diagram-comparison { grid-template-columns: minmax(0,1fr); }
+  .diagram-comparison > section { padding: 12px 0; border: 0; }
+}
+</style></head><body><main><div class="eyebrow">COMET / Change walkthrough</div><h1>修复 Google 页面输入第一轮后无法继续下一轮问答的问题（纯浏览器正常），并顺带完成三项系统流畅度优化</h1><div class="meta"><p>Comparison scope · HEAD c2e98ae 与当前工作区的对比；本变更交付文件仅 src-tauri/src/commands.rs 与 src/App.vue 两个。工作区中 .gitignore 的本地修改与多个未跟踪的工具配置目录（.comet/.trae/.qwen 等）与本变更无关，未纳入。根因结论基于代码证据链（file:line + WebView2 MoveFocus 平台文档语义），因环境无 GUI 自动化未做运行日志复现，应用级手测交由用户执行。</p><p>Generated · 2026-12-23T02:48:39.125Z</p></div><figure class="diagram"><figcaption>焦点恢复新路径（每次导航后）</figcaption><svg class="diagram-svg" width="272" height="738" viewBox="0 0 272 738" role="group" aria-labelledby="walkthrough-diagram-0-compact-title walkthrough-diagram-0-compact-description"><title id="walkthrough-diagram-0-compact-title">焦点恢复新路径（每次导航后）</title><desc id="walkthrough-diagram-0-compact-description">Google 回车跨文档导航 → 重发 webview:page-loaded（仅当前模型）; 重发 webview:page-loaded（仅当前模型） → 前端 200ms 后调度恢复; 前端 200ms 后调度恢复 → GetFocus/IsChild 守卫; GetFocus/IsChild 守卫 → 焦点已在页内 → 跳过（输入不被打断） (页内已聚焦); GetFocus/IsChild 守卫 → 焦点在主窗口 → MoveFocus 移交（可直接续打） (主窗口持有焦点)</desc><defs><marker id="walkthrough-diagram-0-compact-arrow" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto"><path d="M 0 0 L 8 4 L 0 8 z"/></marker></defs><path class="diagram-edge" d="M 136 126 C 136 144, 136 144, 136 159" marker-end="url(#walkthrough-diagram-0-compact-arrow)"/><path class="diagram-edge" d="M 136 276 C 136 294, 136 294, 136 309" marker-end="url(#walkthrough-diagram-0-compact-arrow)"/><path class="diagram-edge" d="M 136 426 C 136 444, 136 444, 136 459" marker-end="url(#walkthrough-diagram-0-compact-arrow)"/><path class="diagram-edge" d="M 136 576 C 136 594, 68 594, 68 609" marker-end="url(#walkthrough-diagram-0-compact-arrow)"/><rect class="diagram-edge-label" x="65.5" y="583" width="73" height="22"/><text class="diagram-edge-text" x="102" y="598" text-anchor="middle"><tspan x="102" dy="0">页内已聚焦</tspan></text><path class="diagram-edge" d="M 136 576 C 136 594, 204 594, 204 609" marker-end="url(#walkthrough-diagram-0-compact-arrow)"/><rect class="diagram-edge-label" x="120.5" y="583" width="99" height="22"/><text class="diagram-edge-text" x="170" y="598" text-anchor="middle"><tspan x="170" dy="0">主窗口持有焦点</tspan></text><a class="diagram-node modified" href="#walkthrough-file-1-0" aria-label="Google 回车跨文档导航 · src-tauri/src/commands.rs:617"><rect x="80" y="12" width="112" height="114" rx="5"/><text class="diagram-kind" x="136" y="29" text-anchor="middle"><tspan x="136" dy="0">Modified</tspan></text><text class="" x="136" y="47" text-anchor="middle"><tspan x="136" dy="0">Google</tspan><tspan x="136" dy="18">回车跨文档导</tspan><tspan x="136" dy="18">航</tspan></text></a><a class="diagram-node modified" href="#walkthrough-file-1-0" aria-label="重发 webview:page-loaded（仅当前模型） · src-tauri/src/commands.rs:617"><rect x="80" y="162" width="112" height="114" rx="5"/><text class="diagram-kind" x="136" y="179" text-anchor="middle"><tspan x="136" dy="0">Modified</tspan></text><text class="" x="136" y="197" text-anchor="middle"><tspan x="136" dy="0">重发</tspan><tspan x="136" dy="18">webview:page</tspan><tspan x="136" dy="18">-loaded（仅当</tspan><tspan x="136" dy="18">前模型）</tspan></text></a><a class="diagram-node modified" href="#walkthrough-file-1-1" aria-label="前端 200ms 后调度恢复 · src/App.vue:593"><rect x="80" y="312" width="112" height="114" rx="5"/><text class="diagram-kind" x="136" y="329" text-anchor="middle"><tspan x="136" dy="0">Modified</tspan></text><text class="" x="136" y="347" text-anchor="middle"><tspan x="136" dy="0">前端 200ms</tspan><tspan x="136" dy="18">后调度恢复</tspan></text></a><a class="diagram-node modified" href="#walkthrough-file-0-0" aria-label="GetFocus/IsChild 守卫 · src-tauri/src/commands.rs:858"><rect x="80" y="462" width="112" height="114" rx="5"/><text class="diagram-kind" x="136" y="479" text-anchor="middle"><tspan x="136" dy="0">Modified</tspan></text><text class="" x="136" y="497" text-anchor="middle"><tspan x="136" dy="0">GetFocus/IsC</tspan><tspan x="136" dy="18">hild 守卫</tspan></text></a><g class="diagram-node "><rect x="12" y="612" width="112" height="114" rx="5"/><text class="" x="68" y="646" text-anchor="middle"><tspan x="68" dy="0">焦点已在页内</tspan><tspan x="68" dy="18">→</tspan><tspan x="68" dy="18">跳过（输入不</tspan><tspan x="68" dy="18">被打断）</tspan></text></g><g class="diagram-node "><rect x="148" y="612" width="112" height="114" rx="5"/><text class="" x="204" y="637" text-anchor="middle"><tspan x="204" dy="0">焦点在主窗口</tspan><tspan x="204" dy="18">→</tspan><tspan x="204" dy="18">MoveFocus</tspan><tspan x="204" dy="18">移交（可直接</tspan><tspan x="204" dy="18">续打）</tspan></text></g></svg><p class="diagram-hint">Follow linked nodes to the related code.</p></figure><article><header><span class="number">01</span><h2>焦点恢复不再抢占页内输入（核心修复）</h2></header><div class="comparison"><section><h3>Before</h3><p>restore_webview_focus 无条件调用 w.set_focus() → WebView2 MoveFocus(PROGRAMMATIC)，该调用会重新分配页内 DOM 焦点到“上次聚焦元素或默认元素”；页面刚完成跨文档导航（Google 每次回车）后该记录过期，200ms 延时到达时会把用户正输入的框抢走——内容停在输入框里但焦点丢失，回车与后续输入全部失效</p></section><section class="after"><h3>After</h3><p>执行前先在主线程用 GetFocus() + IsChild 判断焦点是否已在此模型 WebView 的原生容器内：已持有焦点则直接跳过 MoveFocus，页内输入永不被打断；WebView 容器 HWND 在创建时通过差集枚举登记到 WEBVIEW_CONTAINERS，销毁时随 unmark_page_loaded 移除</p></section></div><p class="reason"><strong>Why</strong> MoveFocus 不是无操作：Microsoft 文档明确 Programmatic 模式会重设页内焦点，这正是多轮问答第二轮失效的直接机制；跳过同时消除页面繁忙时的同步跨进程 IPC 卡顿</p><details><summary>Files and key code <span class="count">2</span></summary><div class="file" id="walkthrough-file-0-0"><div class="file-heading"><span class="tag">Modified</span><code>src-tauri/src/commands.rs:858</code></div><pre><code>#[cfg(windows)]
+{
+    if let Ok(containers) = WEBVIEW_CONTAINERS.lock() {
+        if let Some(&amp;container) = containers.get(&amp;target) {
+            unsafe {
+                let focused = GetFocus();
+                if !focused.is_null()
+                    &amp;&amp; IsChild(container as *mut std::ffi::c_void, focused) != 0
+                {
+                    return Ok::&lt;(), String&gt;(());
+                }
+            }
+        }
+    }
+}</code></pre></div><div class="file" id="walkthrough-file-0-1"><div class="file-heading"><span class="tag">Added</span><code>src-tauri/src/commands.rs:126</code></div><pre><code>static WEBVIEW_CONTAINERS: LazyLock&lt;StdMutex&lt;HashMap&lt;String, isize&gt;&gt;&gt; = ...;
+// 创建 WebView 时差集枚举 WRY_WEBVIEW 容器登记，销毁时随 unmark 移除</code></pre></div></details></article><article><header><span class="number">02</span><h2>跨文档导航后重新武装焦点恢复</h2></header><div class="comparison"><section><h3>Before</h3><p>webview:page-loaded 每个 WebView 只发射一次（加载轮询首次 Finished 后 break）；Google 每次回车都是跨文档导航，之后没有任何焦点恢复触发路径，导航中丢失的键盘焦点永久丢失（需手动 Alt+Tab 往返）</p></section><section class="after"><h3>After</h3><p>on_page_load 每次导航完成都重新发射 webview:page-loaded（仅当前目标模型，先确保可见再发射，与首载轮询同模式）；前端事件处理仅在事件对应状态机目标且状态非 idle 时推进切换状态机，其余情况只重新调度焦点恢复，不会误清其它在途加载的超时定时器</p></section></div><p class="reason"><strong>Why</strong> 补齐导航后键盘焦点的自动恢复路径；守卫保证重新武装是安全的（页内已持有焦点时跳过）</p><details><summary>Files and key code <span class="count">2</span></summary><div class="file" id="walkthrough-file-1-0"><div class="file-heading"><span class="tag">Modified</span><code>src-tauri/src/commands.rs:617</code></div><pre><code>let is_first_load = !page_is_loaded(&amp;lbl);
+loaded_flag.store(true, Ordering::Relaxed);
+mark_page_loaded(&amp;lbl);
+if !is_first_load {
+    // 仅当前目标模型：先 show 再 emit（run_on_main_thread）
+}</code></pre></div><div class="file" id="walkthrough-file-1-1"><div class="file-heading"><span class="tag">Modified</span><code>src/App.vue:593</code></div><pre><code>const stateTarget = loadingModelId ?? activeModel.value?.id
+if (modelSwitchState.value !== &#39;idle&#39; &amp;&amp; modelId === stateTarget) {
+  clearSwitchTimers()
+  modelSwitchState.value = &#39;idle&#39;
+}
+scheduleFocusRestore()</code></pre></div></details></article><article><header><span class="number">03</span><h2>侧边栏动画流畅化</h2></header><div class="comparison"><section><h3>Before</h3><p>setInterval(33ms) 无条件执行 getBoundingClientRect + IPC resize，每次折叠/展开产生 12-21 次原生尺寸调用与每帧布局抖动</p></section><section class="after"><h3>After</h3><p>rAF 按显示帧驱动，矩形 key 变化 ≥1px 才发送 IPC；监听 .sidebar 的 width transitionend 做终态精确对齐，deadline 兜底；卸载时统一清理</p></section></div><p class="reason"><strong>Why</strong> 消除恒定高频 IPC 与无条件布局读取，动画更顺滑且终态对齐有双重保障</p><details><summary>Files and key code <span class="count">1</span></summary><div class="file" id="walkthrough-file-2-0"><div class="file-heading"><span class="tag">Modified</span><code>src/App.vue:413</code></div><pre><code>function animateWebviewResize(duration: number) {
+  stopWebviewResizeAnim(false)
+  const deadline = performance.now() + duration
+  let lastKey = &#39;&#39;
+  // transitionend(width) → stop(true) 终态对齐；step 内 key 变化才 resizeModelWebview
+  resizeAnimRaf = requestAnimationFrame(step)
+}</code></pre></div></details></article><details class="more"><summary>More changes (1)</summary><div><article><header><span class="number">04</span><h2>模型切换人工延迟消除 + 响应式开销优化</h2></header><div class="comparison"><section><h3>Before</h3><p>切换路径含 10/200/50/10ms 四处固定 setTimeout（累计 ≥260ms 人为延迟）；loadedModels 为深层响应式 Map（不参与模板渲染却有订阅开销）</p></section><section class="after"><h3>After</h3><p>10/50/10ms 三处直接删除；200ms 的真实依赖（loading overlay 必须先于原生 WebView 绘制可见）以两帧绘制同步 nextPaint() 替代（约 32ms）；loadedModels 改 shallowRef</p></section></div><p class="reason"><strong>Why</strong> 串行队列与 loadVersion 过期检查已保证时序，固定等待属冗余；绘制同步保留正确性同时把等待从 200ms 降到约 32ms</p><details><summary>Files and key code <span class="count">2</span></summary><div class="file" id="walkthrough-file-3-0"><div class="file-heading"><span class="tag">Added</span><code>src/App.vue:89</code></div><pre><code>function nextPaint() {
+  return new Promise&lt;void&gt;((resolve) =&gt; {
+    requestAnimationFrame(() =&gt; requestAnimationFrame(() =&gt; resolve()))
+  })
+}</code></pre></div><div class="file" id="walkthrough-file-3-1"><div class="file-heading"><span class="tag">Modified</span><code>src/App.vue:107</code></div><pre><code>const loadedModels = shallowRef&lt;Map&lt;string, boolean&gt;&gt;(new Map())</code></pre></div></details></article></div></details><footer><h2>Actual verification</h2><div class="check"><span class="status passed">Passed</span><div><strong>Builder 检查：cargo check</strong><p>cargo check 退出码0（含焦点守卫与导航重发实现后的复检）</p></div></div><div class="check"><span class="status passed">Passed</span><div><strong>Builder 检查：cargo build 完整链接</strong><p>cargo build 退出码0（16.36s），确认 user32 FFI 符号（GetFocus/IsChild/FindWindowExW）链接正常</p></div></div><div class="check"><span class="status passed">Passed</span><div><strong>Builder 检查：前端构建</strong><p>npm run build（vue-tsc --noEmit + vite build）退出码0，1607 modules</p></div></div><div class="check"><span class="status passed">Passed</span><div><strong>Builder 检查：OpenSpec 校验</strong><p>openspec validate --strict 退出码0（12/12 任务完成）</p></div></div><div class="check"><span class="status not-run">Not run</span><div><strong>独立审查</strong><p>hotfix 预设 review_mode=off，按配置跳过独立审查；Verify 由当前会话完成整合审查（diff 逐行核对 + 验收场景对照）</p></div></div><div class="check"><span class="status not-run">Not run</span><div><strong>应用级手测（Google 多轮问答 + 侧边栏 + 切换回归）</strong><p>本环境无 GUI 自动化手段驱动 Tauri 原生窗口；交由用户手测，结果待记录</p></div></div></footer></main><template id="walkthrough-data">eyJzdW1tYXJ5Ijoi5L+u5aSNIEdvb2dsZSDpobXpnaLovpPlhaXnrKzkuIDova7lkI7ml6Dms5Xnu6fnu63kuIvkuIDova7pl67nrZTnmoTpl67popjvvIjnuq/mtY/op4jlmajmraPluLjvvInvvIzlubbpobrluKblrozmiJDkuInpobnns7vnu5/mtYHnlYXluqbkvJjljJYiLCJzY29wZSI6IkhFQUQgYzJlOThhZSDkuI7lvZPliY3lt6XkvZzljLrnmoTlr7nmr5TvvJvmnKzlj5jmm7TkuqTku5jmlofku7bku4Ugc3JjLXRhdXJpL3NyYy9jb21tYW5kcy5ycyDkuI4gc3JjL0FwcC52dWUg5Lik5Liq44CC5bel5L2c5Yy65LitIC5naXRpZ25vcmUg55qE5pys5Zyw5L+u5pS55LiO5aSa5Liq5pyq6Lef6Liq55qE5bel5YW36YWN572u55uu5b2V77yILmNvbWV0Ly50cmFlLy5xd2VuIOetie+8ieS4juacrOWPmOabtOaXoOWFs++8jOacque6s+WFpeOAguagueWboOe7k+iuuuWfuuS6juS7o+eggeivgeaNrumTvu+8iGZpbGU6bGluZSArIFdlYlZpZXcyIE1vdmVGb2N1cyDlubPlj7DmlofmoaPor63kuYnvvInvvIzlm6Dnjq/looPml6AgR1VJIOiHquWKqOWMluacquWBmui/kOihjOaXpeW/l+WkjeeOsO+8jOW6lOeUqOe6p+aJi+a1i+S6pOeUseeUqOaIt+aJp+ihjOOAgiIsImNoYW5nZXMiOlt7InRpdGxlIjoi54Sm54K55oGi5aSN5LiN5YaN5oqi5Y2g6aG15YaF6L6T5YWl77yI5qC45b+D5L+u5aSN77yJIiwiYmVmb3JlIjoicmVzdG9yZV93ZWJ2aWV3X2ZvY3VzIOaXoOadoeS7tuiwg+eUqCB3LnNldF9mb2N1cygpIOKGkiBXZWJWaWV3MiBNb3ZlRm9jdXMoUFJPR1JBTU1BVElDKe+8jOivpeiwg+eUqOS8mumHjeaWsOWIhumFjemhteWGhSBET00g54Sm54K55Yiw4oCc5LiK5qyh6IGa54Sm5YWD57Sg5oiW6buY6K6k5YWD57Sg4oCd77yb6aG16Z2i5Yia5a6M5oiQ6Leo5paH5qGj5a+86Iiq77yIR29vZ2xlIOavj+asoeWbnui9pu+8ieWQjuivpeiusOW9lei/h+acn++8jDIwMG1zIOW7tuaXtuWIsOi+vuaXtuS8muaKiueUqOaIt+ato+i+k+WFpeeahOahhuaKoui1sOKAlOKAlOWGheWuueWBnOWcqOi+k+WFpeahhumHjOS9hueEpueCueS4ouWkse+8jOWbnui9puS4juWQjue7rei+k+WFpeWFqOmDqOWkseaViCIsImFmdGVyIjoi5omn6KGM5YmN5YWI5Zyo5Li757q/56iL55SoIEdldEZvY3VzKCkgKyBJc0NoaWxkIOWIpOaWreeEpueCueaYr+WQpuW3suWcqOatpOaooeWeiyBXZWJWaWV3IOeahOWOn+eUn+WuueWZqOWGhe+8muW3suaMgeacieeEpueCueWImeebtOaOpei3s+i/hyBNb3ZlRm9jdXPvvIzpobXlhoXovpPlhaXmsLjkuI3ooqvmiZPmlq3vvJtXZWJWaWV3IOWuueWZqCBIV05EIOWcqOWIm+W7uuaXtumAmui/h+W3rumbhuaemuS4vueZu+iusOWIsCBXRUJWSUVXX0NPTlRBSU5FUlPvvIzplIDmr4Hml7bpmo8gdW5tYXJrX3BhZ2VfbG9hZGVkIOenu+mZpCIsInJlYXNvbiI6Ik1vdmVGb2N1cyDkuI3mmK/ml6Dmk43kvZzvvJpNaWNyb3NvZnQg5paH5qGj5piO56GuIFByb2dyYW1tYXRpYyDmqKHlvI/kvJrph43orr7pobXlhoXnhKbngrnvvIzov5nmraPmmK/lpJrova7pl67nrZTnrKzkuozova7lpLHmlYjnmoTnm7TmjqXmnLrliLbvvJvot7Pov4flkIzml7bmtojpmaTpobXpnaLnuYHlv5nml7bnmoTlkIzmraXot6jov5vnqIsgSVBDIOWNoemhvyIsImZpbGVzIjpbeyJwYXRoIjoic3JjLXRhdXJpL3NyYy9jb21tYW5kcy5yczo4NTgiLCJraW5kIjoibW9kaWZpZWQiLCJjb2RlIjoiI1tjZmcod2luZG93cyldXG57XG4gICAgaWYgbGV0IE9rKGNvbnRhaW5lcnMpID0gV0VCVklFV19DT05UQUlORVJTLmxvY2soKSB7XG4gICAgICAgIGlmIGxldCBTb21lKCZjb250YWluZXIpID0gY29udGFpbmVycy5nZXQoJnRhcmdldCkge1xuICAgICAgICAgICAgdW5zYWZlIHtcbiAgICAgICAgICAgICAgICBsZXQgZm9jdXNlZCA9IEdldEZvY3VzKCk7XG4gICAgICAgICAgICAgICAgaWYgIWZvY3VzZWQuaXNfbnVsbCgpXG4gICAgICAgICAgICAgICAgICAgICYmIElzQ2hpbGQoY29udGFpbmVyIGFzICptdXQgc3RkOjpmZmk6OmNfdm9pZCwgZm9jdXNlZCkgIT0gMFxuICAgICAgICAgICAgICAgIHtcbiAgICAgICAgICAgICAgICAgICAgcmV0dXJuIE9rOjo8KCksIFN0cmluZz4oKCkpO1xuICAgICAgICAgICAgICAgIH1cbiAgICAgICAgICAgIH1cbiAgICAgICAgfVxuICAgIH1cbn0ifSx7InBhdGgiOiJzcmMtdGF1cmkvc3JjL2NvbW1hbmRzLnJzOjEyNiIsImtpbmQiOiJhZGRlZCIsImNvZGUiOiJzdGF0aWMgV0VCVklFV19DT05UQUlORVJTOiBMYXp5TG9jazxTdGRNdXRleDxIYXNoTWFwPFN0cmluZywgaXNpemU+Pj4gPSAuLi47XG4vLyDliJvlu7ogV2ViVmlldyDml7blt67pm4bmnprkuL4gV1JZX1dFQlZJRVcg5a655Zmo55m76K6w77yM6ZSA5q+B5pe26ZqPIHVubWFyayDnp7vpmaQifV19LHsidGl0bGUiOiLot6jmlofmoaPlr7zoiKrlkI7ph43mlrDmraboo4XnhKbngrnmgaLlpI0iLCJiZWZvcmUiOiJ3ZWJ2aWV3OnBhZ2UtbG9hZGVkIOavj+S4qiBXZWJWaWV3IOWPquWPkeWwhOS4gOasoe+8iOWKoOi9vei9ruivoummluasoSBGaW5pc2hlZCDlkI4gYnJlYWvvvInvvJtHb29nbGUg5q+P5qyh5Zue6L2m6YO95piv6Leo5paH5qGj5a+86Iiq77yM5LmL5ZCO5rKh5pyJ5Lu75L2V54Sm54K55oGi5aSN6Kem5Y+R6Lev5b6E77yM5a+86Iiq5Lit5Lii5aSx55qE6ZSu55uY54Sm54K55rC45LmF5Lii5aSx77yI6ZyA5omL5YqoIEFsdCtUYWIg5b6A6L+U77yJIiwiYWZ0ZXIiOiJvbl9wYWdlX2xvYWQg5q+P5qyh5a+86Iiq5a6M5oiQ6YO96YeN5paw5Y+R5bCEIHdlYnZpZXc6cGFnZS1sb2FkZWTvvIjku4XlvZPliY3nm67moIfmqKHlnovvvIzlhYjnoa7kv53lj6/op4Hlho3lj5HlsITvvIzkuI7pppbovb3ova7or6LlkIzmqKHlvI/vvInvvJvliY3nq6/kuovku7blpITnkIbku4XlnKjkuovku7blr7nlupTnirbmgIHmnLrnm67moIfkuJTnirbmgIHpnZ4gaWRsZSDml7bmjqjov5vliIfmjaLnirbmgIHmnLrvvIzlhbbkvZnmg4XlhrXlj6rph43mlrDosIPluqbnhKbngrnmgaLlpI3vvIzkuI3kvJror6/muIXlhbblroPlnKjpgJTliqDovb3nmoTotoXml7blrprml7blmagiLCJyZWFzb24iOiLooaXpvZDlr7zoiKrlkI7plK7nm5jnhKbngrnnmoToh6rliqjmgaLlpI3ot6/lvoTvvJvlrojljavkv53or4Hph43mlrDmraboo4XmmK/lronlhajnmoTvvIjpobXlhoXlt7LmjIHmnInnhKbngrnml7bot7Pov4fvvIkiLCJmaWxlcyI6W3sicGF0aCI6InNyYy10YXVyaS9zcmMvY29tbWFuZHMucnM6NjE3Iiwia2luZCI6Im1vZGlmaWVkIiwiY29kZSI6ImxldCBpc19maXJzdF9sb2FkID0gIXBhZ2VfaXNfbG9hZGVkKCZsYmwpO1xubG9hZGVkX2ZsYWcuc3RvcmUodHJ1ZSwgT3JkZXJpbmc6OlJlbGF4ZWQpO1xubWFya19wYWdlX2xvYWRlZCgmbGJsKTtcbmlmICFpc19maXJzdF9sb2FkIHtcbiAgICAvLyDku4XlvZPliY3nm67moIfmqKHlnovvvJrlhYggc2hvdyDlho0gZW1pdO+8iHJ1bl9vbl9tYWluX3RocmVhZO+8iVxufSJ9LHsicGF0aCI6InNyYy9BcHAudnVlOjU5MyIsImtpbmQiOiJtb2RpZmllZCIsImNvZGUiOiJjb25zdCBzdGF0ZVRhcmdldCA9IGxvYWRpbmdNb2RlbElkID8/IGFjdGl2ZU1vZGVsLnZhbHVlPy5pZFxuaWYgKG1vZGVsU3dpdGNoU3RhdGUudmFsdWUgIT09ICdpZGxlJyAmJiBtb2RlbElkID09PSBzdGF0ZVRhcmdldCkge1xuICBjbGVhclN3aXRjaFRpbWVycygpXG4gIG1vZGVsU3dpdGNoU3RhdGUudmFsdWUgPSAnaWRsZSdcbn1cbnNjaGVkdWxlRm9jdXNSZXN0b3JlKCkifV19LHsidGl0bGUiOiLkvqfovrnmoI/liqjnlLvmtYHnlYXljJYiLCJiZWZvcmUiOiJzZXRJbnRlcnZhbCgzM21zKSDml6DmnaHku7bmiafooYwgZ2V0Qm91bmRpbmdDbGllbnRSZWN0ICsgSVBDIHJlc2l6Ze+8jOavj+asoeaKmOWPoC/lsZXlvIDkuqfnlJ8gMTItMjEg5qyh5Y6f55Sf5bC65a+46LCD55So5LiO5q+P5bin5biD5bGA5oqW5YqoIiwiYWZ0ZXIiOiJyQUYg5oyJ5pi+56S65bin6amx5Yqo77yM55+p5b2iIGtleSDlj5jljJYg4omlMXB4IOaJjeWPkemAgSBJUEPvvJvnm5HlkKwgLnNpZGViYXIg55qEIHdpZHRoIHRyYW5zaXRpb25lbmQg5YGa57uI5oCB57K+56Gu5a+56b2Q77yMZGVhZGxpbmUg5YWc5bqV77yb5Y246L295pe257uf5LiA5riF55CGIiwicmVhc29uIjoi5raI6Zmk5oGS5a6a6auY6aKRIElQQyDkuI7ml6DmnaHku7bluIPlsYDor7vlj5bvvIzliqjnlLvmm7Tpobrmu5HkuJTnu4jmgIHlr7npvZDmnInlj4zph43kv53pmpwiLCJmaWxlcyI6W3sicGF0aCI6InNyYy9BcHAudnVlOjQxMyIsImtpbmQiOiJtb2RpZmllZCIsImNvZGUiOiJmdW5jdGlvbiBhbmltYXRlV2Vidmlld1Jlc2l6ZShkdXJhdGlvbjogbnVtYmVyKSB7XG4gIHN0b3BXZWJ2aWV3UmVzaXplQW5pbShmYWxzZSlcbiAgY29uc3QgZGVhZGxpbmUgPSBwZXJmb3JtYW5jZS5ub3coKSArIGR1cmF0aW9uXG4gIGxldCBsYXN0S2V5ID0gJydcbiAgLy8gdHJhbnNpdGlvbmVuZCh3aWR0aCkg4oaSIHN0b3AodHJ1ZSkg57uI5oCB5a+56b2Q77ybc3RlcCDlhoUga2V5IOWPmOWMluaJjSByZXNpemVNb2RlbFdlYnZpZXdcbiAgcmVzaXplQW5pbVJhZiA9IHJlcXVlc3RBbmltYXRpb25GcmFtZShzdGVwKVxufSJ9XX0seyJ0aXRsZSI6IuaooeWei+WIh+aNouS6uuW3peW7tui/n+a2iOmZpCArIOWTjeW6lOW8j+W8gOmUgOS8mOWMliIsImJlZm9yZSI6IuWIh+aNoui3r+W+hOWQqyAxMC8yMDAvNTAvMTBtcyDlm5vlpITlm7rlrpogc2V0VGltZW91dO+8iOe0r+iuoSDiiaUyNjBtcyDkurrkuLrlu7bov5/vvInvvJtsb2FkZWRNb2RlbHMg5Li65rex5bGC5ZON5bqU5byPIE1hcO+8iOS4jeWPguS4juaooeadv+a4suafk+WNtOacieiuoumYheW8gOmUgO+8iSIsImFmdGVyIjoiMTAvNTAvMTBtcyDkuInlpITnm7TmjqXliKDpmaTvvJsyMDBtcyDnmoTnnJ/lrp7kvp3otZbvvIhsb2FkaW5nIG92ZXJsYXkg5b+F6aG75YWI5LqO5Y6f55SfIFdlYlZpZXcg57uY5Yi25Y+v6KeB77yJ5Lul5Lik5bin57uY5Yi25ZCM5q2lIG5leHRQYWludCgpIOabv+S7o++8iOe6piAzMm1z77yJ77ybbG9hZGVkTW9kZWxzIOaUuSBzaGFsbG93UmVmIiwicmVhc29uIjoi5Liy6KGM6Zif5YiX5LiOIGxvYWRWZXJzaW9uIOi/h+acn+ajgOafpeW3suS/neivgeaXtuW6j++8jOWbuuWumuetieW+heWxnuWGl+S9me+8m+e7mOWItuWQjOatpeS/neeVmeato+ehruaAp+WQjOaXtuaKiuetieW+heS7jiAyMDBtcyDpmY3liLDnuqYgMzJtcyIsImZpbGVzIjpbeyJwYXRoIjoic3JjL0FwcC52dWU6ODkiLCJraW5kIjoiYWRkZWQiLCJjb2RlIjoiZnVuY3Rpb24gbmV4dFBhaW50KCkge1xuICByZXR1cm4gbmV3IFByb21pc2U8dm9pZD4oKHJlc29sdmUpID0+IHtcbiAgICByZXF1ZXN0QW5pbWF0aW9uRnJhbWUoKCkgPT4gcmVxdWVzdEFuaW1hdGlvbkZyYW1lKCgpID0+IHJlc29sdmUoKSkpXG4gIH0pXG59In0seyJwYXRoIjoic3JjL0FwcC52dWU6MTA3Iiwia2luZCI6Im1vZGlmaWVkIiwiY29kZSI6ImNvbnN0IGxvYWRlZE1vZGVscyA9IHNoYWxsb3dSZWY8TWFwPHN0cmluZywgYm9vbGVhbj4+KG5ldyBNYXAoKSkifV19XSwidmVyaWZpY2F0aW9uIjpbeyJsYWJlbCI6IkJ1aWxkZXIg5qOA5p+l77yaY2FyZ28gY2hlY2siLCJzdGF0dXMiOiJwYXNzZWQiLCJkZXRhaWwiOiJjYXJnbyBjaGVjayDpgIDlh7rnoIEw77yI5ZCr54Sm54K55a6I5Y2r5LiO5a+86Iiq6YeN5Y+R5a6e546w5ZCO55qE5aSN5qOA77yJIn0seyJsYWJlbCI6IkJ1aWxkZXIg5qOA5p+l77yaY2FyZ28gYnVpbGQg5a6M5pW06ZO+5o6lIiwic3RhdHVzIjoicGFzc2VkIiwiZGV0YWlsIjoiY2FyZ28gYnVpbGQg6YCA5Ye656CBMO+8iDE2LjM2c++8ie+8jOehruiupCB1c2VyMzIgRkZJIOespuWPt++8iEdldEZvY3VzL0lzQ2hpbGQvRmluZFdpbmRvd0V4V++8iemTvuaOpeato+W4uCJ9LHsibGFiZWwiOiJCdWlsZGVyIOajgOafpe+8muWJjeerr+aehOW7uiIsInN0YXR1cyI6InBhc3NlZCIsImRldGFpbCI6Im5wbSBydW4gYnVpbGTvvIh2dWUtdHNjIC0tbm9FbWl0ICsgdml0ZSBidWlsZO+8iemAgOWHuueggTDvvIwxNjA3IG1vZHVsZXMifSx7ImxhYmVsIjoiQnVpbGRlciDmo4Dmn6XvvJpPcGVuU3BlYyDmoKHpqowiLCJzdGF0dXMiOiJwYXNzZWQiLCJkZXRhaWwiOiJvcGVuc3BlYyB2YWxpZGF0ZSAtLXN0cmljdCDpgIDlh7rnoIEw77yIMTIvMTIg5Lu75Yqh5a6M5oiQ77yJIn0seyJsYWJlbCI6IueLrOeri+WuoeafpSIsInN0YXR1cyI6Im5vdC1ydW4iLCJkZXRhaWwiOiJob3RmaXgg6aKE6K6+IHJldmlld19tb2RlPW9mZu+8jOaMiemFjee9rui3s+i/h+eLrOeri+Wuoeafpe+8m1ZlcmlmeSDnlLHlvZPliY3kvJror53lrozmiJDmlbTlkIjlrqHmn6XvvIhkaWZmIOmAkOihjOaguOWvuSArIOmqjOaUtuWcuuaZr+WvueeFp++8iSJ9LHsibGFiZWwiOiLlupTnlKjnuqfmiYvmtYvvvIhHb29nbGUg5aSa6L2u6Zeu562UICsg5L6n6L655qCPICsg5YiH5o2i5Zue5b2S77yJIiwic3RhdHVzIjoibm90LXJ1biIsImRldGFpbCI6IuacrOeOr+Wig+aXoCBHVUkg6Ieq5Yqo5YyW5omL5q616amx5YqoIFRhdXJpIOWOn+eUn+eql+WPo++8m+S6pOeUseeUqOaIt+aJi+a1i++8jOe7k+aenOW+heiusOW9lSJ9XSwiZGlhZ3JhbXMiOlt7InR5cGUiOiJmbG93IiwidGl0bGUiOiLnhKbngrnmgaLlpI3mlrDot6/lvoTvvIjmr4/mrKHlr7zoiKrlkI7vvIkiLCJub2RlcyI6W3siaWQiOiJuYXYiLCJsYWJlbCI6Ikdvb2dsZSDlm57ovabot6jmlofmoaPlr7zoiKoiLCJmaWxlIjoic3JjLXRhdXJpL3NyYy9jb21tYW5kcy5yczo2MTciLCJraW5kIjoibW9kaWZpZWQifSx7ImlkIjoiZW1pdCIsImxhYmVsIjoi6YeN5Y+RIHdlYnZpZXc6cGFnZS1sb2FkZWTvvIjku4XlvZPliY3mqKHlnovvvIkiLCJmaWxlIjoic3JjLXRhdXJpL3NyYy9jb21tYW5kcy5yczo2MTciLCJraW5kIjoibW9kaWZpZWQifSx7ImlkIjoic2NoZWR1bGUiLCJsYWJlbCI6IuWJjeerryAyMDBtcyDlkI7osIPluqbmgaLlpI0iLCJmaWxlIjoic3JjL0FwcC52dWU6NTkzIiwia2luZCI6Im1vZGlmaWVkIn0seyJpZCI6Imd1YXJkIiwibGFiZWwiOiJHZXRGb2N1cy9Jc0NoaWxkIOWuiOWNqyIsImZpbGUiOiJzcmMtdGF1cmkvc3JjL2NvbW1hbmRzLnJzOjg1OCIsImtpbmQiOiJtb2RpZmllZCJ9LHsiaWQiOiJza2lwIiwibGFiZWwiOiLnhKbngrnlt7LlnKjpobXlhoUg4oaSIOi3s+i/h++8iOi+k+WFpeS4jeiiq+aJk+aWre+8iSJ9LHsiaWQiOiJtb3ZlIiwibGFiZWwiOiLnhKbngrnlnKjkuLvnqpflj6Mg4oaSIE1vdmVGb2N1cyDnp7vkuqTvvIjlj6/nm7TmjqXnu63miZPvvIkifV0sImVkZ2VzIjpbeyJmcm9tIjoibmF2IiwidG8iOiJlbWl0In0seyJmcm9tIjoiZW1pdCIsInRvIjoic2NoZWR1bGUifSx7ImZyb20iOiJzY2hlZHVsZSIsInRvIjoiZ3VhcmQifSx7ImZyb20iOiJndWFyZCIsInRvIjoic2tpcCIsImxhYmVsIjoi6aG15YaF5bey6IGa54SmIn0seyJmcm9tIjoiZ3VhcmQiLCJ0byI6Im1vdmUiLCJsYWJlbCI6IuS4u+eql+WPo+aMgeacieeEpueCuSJ9XX1dfQ==</template></body></html>

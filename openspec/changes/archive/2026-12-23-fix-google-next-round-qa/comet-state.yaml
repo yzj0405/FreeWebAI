@@ -1,0 +1,1498 @@
+# comet-execution: managed-run
+change_id: 83d5adde-c593-4cc0-a9fe-ddc638e1545d
+workflow: hotfix
+language: en
+phase: archive
+context_compression: off
+build_mode: direct
+build_pause: null
+subagent_dispatch: null
+tdd_mode: direct
+review_mode: off
+isolation: current
+verify_mode: light
+auto_transition: true
+base_ref: c2e98aeedaad61d985e93efd7df389a753c38ad6
+design_doc: null
+plan: null
+verify_result: pass
+verify_failures: 0
+verification_report: docs/superpowers/reports/2026-12-23-fix-google-next-round-qa-verify.md
+branch_status: pending
+created_at: 2026-12-23
+verified_at: 2026-12-23
+archive_confirmation: confirmed
+archived: true
+bound_branch: v2.0
+run_checkpoint:
+  schema: comet.workflow-run-checkpoint.v1
+  hash: 390a48e37fe18491bfe6e14c8f17f6180bddae0f4d2d9c32ba05e07e5c2b7059
+  run:
+    protocolVersion: 1
+    schemaVersion: 1
+    runId: fix-google-next-round-qa
+    revision: 1
+    workflow:
+      id: comet-classic-hotfix
+      version: "2"
+      hash: 919a5c20169cd396011d40bf1a03b9ad444f4b344df269f12bc0cffd327861ce
+    definitionHashes:
+      '["comet-classic-hotfix","2"]': 919a5c20169cd396011d40bf1a03b9ad444f4b344df269f12bc0cffd327861ce
+    initialStateHash: 40977bf8363d550a60aaafa30173f60be89a8a3d38c9510ba2aa1eed3ee7a18c
+    input:
+      change: fix-google-next-round-qa
+      changeDir: openspec/changes/fix-google-next-round-qa
+      workspaceBaseline:
+        ref: ef24133a-e746-4d38-b5a9-8141b1e96079
+    state:
+      archiveConfirmation: confirmed
+      archived: true
+      autoTransition: true
+      baseRef: c2e98aeedaad61d985e93efd7df389a753c38ad6
+      boundBranch: v2.0
+      branchStatus: pending
+      buildMode: direct
+      buildPause: null
+      checkEpoch: 5
+      classicMigration: null
+      classicProfile: null
+      contextCompression: off
+      createdAt: 2026-12-23
+      designDoc: null
+      directOverride: null
+      handoffContext: null
+      handoffHash: null
+      isolation: current
+      language: en
+      phase: archive
+      plan: null
+      reviewMode: off
+      subagentDispatch: null
+      tddMode: direct
+      verificationReport: docs/superpowers/reports/2026-12-23-fix-google-next-round-qa-verify.md
+      verifiedAt: 2026-12-23
+      verifyFailures: 0
+      verifyMode: light
+      verifyResult: pass
+      workflow: hotfix
+    status: running
+    sequence: 10
+    actions:
+      - attempt: 1
+        claim:
+          executorId: comet-classic-guard
+          token: portable-4cb6078cf51510cdee7a4a579f65afcd8e56957231e2c6adc165f9ff81ad3925
+        executionOrigin:
+          workflow:
+            hash: 919a5c20169cd396011d40bf1a03b9ad444f4b344df269f12bc0cffd327861ce
+            id: comet-classic-hotfix
+            version: "2"
+        id: fix-google-next-round-qa:1
+        input:
+          input:
+            change: fix-google-next-round-qa
+            changeDir: openspec/changes/fix-google-next-round-qa
+            workspaceBaseline:
+              ref: ef24133a-e746-4d38-b5a9-8141b1e96079
+          outputs: {}
+        inputHash: 1c20cabd45a36a99db2330092737132aaa508218485c72cc5369738b494b5485
+        outcome:
+          actionId: fix-google-next-round-qa:1
+          attempt: 1
+          claimToken: portable-4cb6078cf51510cdee7a4a579f65afcd8e56957231e2c6adc165f9ff81ad3925
+          inputHash: 1c20cabd45a36a99db2330092737132aaa508218485c72cc5369738b494b5485
+          outcomeId: 5ee27dc0-e401-4440-912a-a71cb8200fb7
+          output:
+            event: open-complete
+            requirementsEvidence:
+              ref: openspec/changes/fix-google-next-round-qa
+          status: succeeded
+        protocolVersion: 1
+        receipts:
+          - hash: 6239ad03443c22929b8bf4dcadeac084a8dd7527a12020416e1f940dc08173b4
+            outcomeId: 5ee27dc0-e401-4440-912a-a71cb8200fb7
+        reconciliations: []
+        ref: comet-hotfix
+        requiredCapabilities: []
+        retry: manual
+        runId: fix-google-next-round-qa
+        status: succeeded
+        stepId: hotfix.open
+        type: invoke_skill
+      - attempt: 1
+        claim:
+          executorId: comet-classic-state
+          sessionId: classic-builder/fix-google-next-round-qa:3/1
+          token: portable-8f737c78c23ed9a68d793316b2d05948635e5759b6f22c207bba68be9abf0e6b
+        executionOrigin:
+          workflow:
+            hash: 919a5c20169cd396011d40bf1a03b9ad444f4b344df269f12bc0cffd327861ce
+            id: comet-classic-hotfix
+            version: "2"
+        id: fix-google-next-round-qa:3
+        input:
+          input:
+            change: fix-google-next-round-qa
+            changeDir: openspec/changes/fix-google-next-round-qa
+            workspaceBaseline:
+              ref: ef24133a-e746-4d38-b5a9-8141b1e96079
+          outputs:
+            hotfix.open:
+              event: open-complete
+              requirementsEvidence:
+                ref: openspec/changes/fix-google-next-round-qa
+            hotfix.open.evidence:
+              contentHash: 1c20cabd45a36a99db2330092737132aaa508218485c72cc5369738b494b5485
+              ref: openspec/changes/fix-google-next-round-qa
+        inputHash: d12063cde2d085cff8249aa957c19412280994151ba9c3e18ac4de3f9002a604
+        outcome:
+          actionId: fix-google-next-round-qa:3
+          attempt: 1
+          claimToken: portable-8f737c78c23ed9a68d793316b2d05948635e5759b6f22c207bba68be9abf0e6b
+          inputHash: d12063cde2d085cff8249aa957c19412280994151ba9c3e18ac4de3f9002a604
+          outcomeId: 32cfa6bd-8796-45dc-8b7d-b5268ae2d9c8
+          output:
+            checks:
+              - name: cargo check (src-tauri)
+                note: 退出码0，增量检查2.39s，无警告级错误
+                result: passed
+              - name: cargo build (src-tauri, debug 完整链接)
+                note: 退出码29.30s 完整编译链接，确认 GetFocus/IsChild/FindWindowExW (user32) FFI 符号解析正常
+                result: passed
+              - name: npm run build (vue-tsc --noEmit + vite build)
+                note: 退出码0；类型检查通过，1607 modules 构建成功（既有 chunk>500kB 警告为存量问题，非本次引入）
+                result: passed
+              - name: openspec validate --strict (fix-google-next-round-qa)
+                note: design.md 补充根因结论后重新校验，退出码0
+                result: passed
+              - name: 应用级手测：Google 多轮问答 + 侧边栏动画 + 模型切换回归
+                note: 本环境无驱动 Tauri 原生窗口完成输入→回车→再输入交互的 GUI 自动化工具；已在 tasks.md 4.3 记录原因并交由用户在
+                  Verify 阶段手测
+                result: not-run
+            event: build-complete
+          status: succeeded
+        protocolVersion: 1
+        receipts:
+          - hash: a02831532c1b19c99d81a82bd2152aee486248f4764b51ac0b661a85dcb6771d
+            outcomeId: 32cfa6bd-8796-45dc-8b7d-b5268ae2d9c8
+        reconciliations: []
+        ref: comet-build
+        requiredCapabilities: []
+        retry: manual
+        runId: fix-google-next-round-qa
+        status: succeeded
+        stepId: hotfix.build.execute
+        type: invoke_skill
+      - attempt: 1
+        claim:
+          executorId: comet-classic-guard
+          token: portable-a6883da75af1dc80e04fb00a2f2a549a42e373718107e2a48aa11f4632fbe8aa
+        executionOrigin:
+          workflow:
+            hash: 919a5c20169cd396011d40bf1a03b9ad444f4b344df269f12bc0cffd327861ce
+            id: comet-classic-hotfix
+            version: "2"
+        id: fix-google-next-round-qa:4
+        input:
+          input:
+            change: fix-google-next-round-qa
+            changeDir: openspec/changes/fix-google-next-round-qa
+            workspaceBaseline:
+              ref: ef24133a-e746-4d38-b5a9-8141b1e96079
+          outputs:
+            hotfix.build.execute:
+              checks:
+                - name: cargo check (src-tauri)
+                  note: 退出码0，增量检查2.39s，无警告级错误
+                  result: passed
+                - name: cargo build (src-tauri, debug 完整链接)
+                  note: 退出码29.30s 完整编译链接，确认 GetFocus/IsChild/FindWindowExW (user32) FFI 符号解析正常
+                  result: passed
+                - name: npm run build (vue-tsc --noEmit + vite build)
+                  note: 退出码0；类型检查通过，1607 modules 构建成功（既有 chunk>500kB 警告为存量问题，非本次引入）
+                  result: passed
+                - name: openspec validate --strict (fix-google-next-round-qa)
+                  note: design.md 补充根因结论后重新校验，退出码0
+                  result: passed
+                - name: 应用级手测：Google 多轮问答 + 侧边栏动画 + 模型切换回归
+                  note: 本环境无驱动 Tauri 原生窗口完成输入→回车→再输入交互的 GUI 自动化工具；已在 tasks.md 4.3 记录原因并交由用户在
+                    Verify 阶段手测
+                  result: not-run
+              event: build-complete
+            hotfix.open:
+              event: open-complete
+              requirementsEvidence:
+                ref: openspec/changes/fix-google-next-round-qa
+            hotfix.open.evidence:
+              contentHash: 1c20cabd45a36a99db2330092737132aaa508218485c72cc5369738b494b5485
+              ref: openspec/changes/fix-google-next-round-qa
+        inputHash: df71570895c2f035cbbdb8296e0be93042e2e337ea1288da3d046c219c6bd2c2
+        outcome:
+          actionId: fix-google-next-round-qa:4
+          attempt: 1
+          claimToken: portable-a6883da75af1dc80e04fb00a2f2a549a42e373718107e2a48aa11f4632fbe8aa
+          inputHash: df71570895c2f035cbbdb8296e0be93042e2e337ea1288da3d046c219c6bd2c2
+          outcomeId: c9acf25b-2ae4-4bae-b00a-3aeda6d0ce21
+          output:
+            checks:
+              - name: cargo check (src-tauri, 守卫+导航重发+时序补强后复检)
+                note: 退出码0，增量2.39s
+                result: passed
+              - name: cargo build (src-tauri, debug 完整链接)
+                note: Verify 阶段复跑，退出码0（16.36s），user32 FFI 符号链接正常
+                result: passed
+              - name: npm run build (vue-tsc --noEmit + vite build)
+                note: Verify 阶段复跑，退出码0（6.18s），1607 modules
+                result: passed
+              - name: openspec validate --strict
+                note: 退出码0；tasks 12/12 完成
+                result: passed
+              - name: 应用级手测（Google 多轮问答 + Alt+Tab 续打 + 侧边栏动画 + 模型切换回归）
+                note: 环境无 GUI 自动化手段；按已批准任务4.3条款记录原因并交由用户在归档确认前手测
+                result: not-run
+              - name: 独立代码审查
+                note: hotfix 预设 review_mode=off 按配置跳过；Verify 整合审查由当前会话完成（结论见
+                  verification-report.md）
+                result: not-run
+            event: verification-ready
+            verificationReport: docs/superpowers/reports/2026-12-23-fix-google-next-round-qa-verify.md
+          status: succeeded
+        protocolVersion: 1
+        receipts:
+          - hash: 37841c5da21f36435be5e57c5e9fd909660a56f5d1ce0a461fd4899cb33790db
+            outcomeId: c9acf25b-2ae4-4bae-b00a-3aeda6d0ce21
+        reconciliations: []
+        ref: comet-verify
+        requiredCapabilities: []
+        retry: manual
+        runId: fix-google-next-round-qa
+        status: succeeded
+        stepId: hotfix.verify.run
+        type: invoke_skill
+      - attempt: 1
+        claim:
+          executorId: comet-classic-state
+          token: portable-392c90e29a0e25e166b7943437d4de995df2b6d05dd6830d3ed900b8c2100ac9
+        executionOrigin:
+          workflow:
+            hash: 919a5c20169cd396011d40bf1a03b9ad444f4b344df269f12bc0cffd327861ce
+            id: comet-classic-hotfix
+            version: "2"
+        id: fix-google-next-round-qa:6
+        input:
+          input:
+            change: fix-google-next-round-qa
+            changeDir: openspec/changes/fix-google-next-round-qa
+            workspaceBaseline:
+              ref: ef24133a-e746-4d38-b5a9-8141b1e96079
+          outputs:
+            hotfix.build.execute:
+              checks:
+                - name: cargo check (src-tauri)
+                  note: 退出码0，增量检查2.39s，无警告级错误
+                  result: passed
+                - name: cargo build (src-tauri, debug 完整链接)
+                  note: 退出码29.30s 完整编译链接，确认 GetFocus/IsChild/FindWindowExW (user32) FFI 符号解析正常
+                  result: passed
+                - name: npm run build (vue-tsc --noEmit + vite build)
+                  note: 退出码0；类型检查通过，1607 modules 构建成功（既有 chunk>500kB 警告为存量问题，非本次引入）
+                  result: passed
+                - name: openspec validate --strict (fix-google-next-round-qa)
+                  note: design.md 补充根因结论后重新校验，退出码0
+                  result: passed
+                - name: 应用级手测：Google 多轮问答 + 侧边栏动画 + 模型切换回归
+                  note: 本环境无驱动 Tauri 原生窗口完成输入→回车→再输入交互的 GUI 自动化工具；已在 tasks.md 4.3 记录原因并交由用户在
+                    Verify 阶段手测
+                  result: not-run
+              event: build-complete
+            hotfix.open:
+              event: open-complete
+              requirementsEvidence:
+                ref: openspec/changes/fix-google-next-round-qa
+            hotfix.open.evidence:
+              contentHash: 1c20cabd45a36a99db2330092737132aaa508218485c72cc5369738b494b5485
+              ref: openspec/changes/fix-google-next-round-qa
+            hotfix.verify.report.evidence:
+              contentHash: df71570895c2f035cbbdb8296e0be93042e2e337ea1288da3d046c219c6bd2c2
+              ref: docs/superpowers/reports/2026-12-23-fix-google-next-round-qa-verify.md
+            hotfix.verify.run:
+              checks:
+                - name: cargo check (src-tauri, 守卫+导航重发+时序补强后复检)
+                  note: 退出码0，增量2.39s
+                  result: passed
+                - name: cargo build (src-tauri, debug 完整链接)
+                  note: Verify 阶段复跑，退出码0（16.36s），user32 FFI 符号链接正常
+                  result: passed
+                - name: npm run build (vue-tsc --noEmit + vite build)
+                  note: Verify 阶段复跑，退出码0（6.18s），1607 modules
+                  result: passed
+                - name: openspec validate --strict
+                  note: 退出码0；tasks 12/12 完成
+                  result: passed
+                - name: 应用级手测（Google 多轮问答 + Alt+Tab 续打 + 侧边栏动画 + 模型切换回归）
+                  note: 环境无 GUI 自动化手段；按已批准任务4.3条款记录原因并交由用户在归档确认前手测
+                  result: not-run
+                - name: 独立代码审查
+                  note: hotfix 预设 review_mode=off 按配置跳过；Verify 整合审查由当前会话完成（结论见
+                    verification-report.md）
+                  result: not-run
+              event: verification-ready
+              verificationReport: docs/superpowers/reports/2026-12-23-fix-google-next-round-qa-verify.md
+        inputHash: 2cdf7eed7dbb55c2c34c5e3458c8ab5ed361ebf5fc92cff49ecbf73b0974eb43
+        outcome:
+          actionId: fix-google-next-round-qa:6
+          attempt: 1
+          claimToken: portable-392c90e29a0e25e166b7943437d4de995df2b6d05dd6830d3ed900b8c2100ac9
+          inputHash: 2cdf7eed7dbb55c2c34c5e3458c8ab5ed361ebf5fc92cff49ecbf73b0974eb43
+          outcomeId: 2cacfddb-71af-4b7d-8860-0dcf6014641e
+          output:
+            summary: 归档 fix-google-next-round-qa 并本地提交（不推送）：1) 修复 Google
+              多轮问答失效——restore_webview_focus 增加 GetFocus/IsChild 焦点守卫防 MoveFocus
+              抢占页内输入、每次跨文档导航重发 page-loaded 恢复焦点路径；2) 流畅度优化——侧边栏动画
+              rAF+变化检测+transitionend 终态同步、消除切换路径 ≥260ms 固定等待（200ms
+              真实依赖改两帧绘制同步）、loadedModels 改 shallowRef。交付内容：2 个源文件实现、OpenSpec
+              归档目录、2 个新 capability spec、Verify 报告、walkthrough 页面；按仓库惯例版本号
+              2.0.12→2.0.13（package.json/tauri.conf.json/Cargo.toml
+              三处同步）。仅提交本变更文件，保护 .gitignore 本地修改与工具配置目录等无关改动；origin/v2.0 不动。
+            targetBranch: v2.0
+          status: succeeded
+        protocolVersion: 1
+        receipts:
+          - hash: c7ed0bc41e8fc6b8fd54c257b1d6e72d017c10e44924d422c906faa645201afd
+            outcomeId: 2cacfddb-71af-4b7d-8860-0dcf6014641e
+        reconciliations: []
+        ref: comet-archive
+        requiredCapabilities: []
+        retry: manual
+        runId: fix-google-next-round-qa
+        status: succeeded
+        stepId: hotfix.archive.prepare
+        type: invoke_skill
+      - attempt: 1
+        claim:
+          executorId: comet-classic-archive-preflight
+          token: portable-fc1d41eb971bf1d2e78874ec30e9ca3f1dc15b00334828c07993ef54b77e3bf5
+        executionOrigin:
+          workflow:
+            hash: 919a5c20169cd396011d40bf1a03b9ad444f4b344df269f12bc0cffd327861ce
+            id: comet-classic-hotfix
+            version: "2"
+        id: fix-google-next-round-qa:8
+        input:
+          input:
+            change: fix-google-next-round-qa
+            changeDir: openspec/changes/fix-google-next-round-qa
+            workspaceBaseline:
+              ref: ef24133a-e746-4d38-b5a9-8141b1e96079
+          outputs:
+            hotfix.archive.confirm:
+              choice: local
+              proposal:
+                input:
+                  change: fix-google-next-round-qa
+                  changeDir: openspec/changes/fix-google-next-round-qa
+                  workspaceBaseline:
+                    ref: ef24133a-e746-4d38-b5a9-8141b1e96079
+                outputs:
+                  hotfix.archive.prepare:
+                    summary: 归档 fix-google-next-round-qa 并本地提交（不推送）：1) 修复 Google
+                      多轮问答失效——restore_webview_focus 增加 GetFocus/IsChild 焦点守卫防
+                      MoveFocus 抢占页内输入、每次跨文档导航重发 page-loaded 恢复焦点路径；2)
+                      流畅度优化——侧边栏动画 rAF+变化检测+transitionend 终态同步、消除切换路径 ≥260ms
+                      固定等待（200ms 真实依赖改两帧绘制同步）、loadedModels 改 shallowRef。交付内容：2
+                      个源文件实现、OpenSpec 归档目录、2 个新 capability spec、Verify
+                      报告、walkthrough 页面；按仓库惯例版本号
+                      2.0.12→2.0.13（package.json/tauri.conf.json/Cargo.toml
+                      三处同步）。仅提交本变更文件，保护 .gitignore 本地修改与工具配置目录等无关改动；origin/v2.0
+                      不动。
+                    targetBranch: v2.0
+            hotfix.archive.prepare:
+              summary: 归档 fix-google-next-round-qa 并本地提交（不推送）：1) 修复 Google
+                多轮问答失效——restore_webview_focus 增加 GetFocus/IsChild 焦点守卫防
+                MoveFocus 抢占页内输入、每次跨文档导航重发 page-loaded 恢复焦点路径；2) 流畅度优化——侧边栏动画
+                rAF+变化检测+transitionend 终态同步、消除切换路径 ≥260ms 固定等待（200ms
+                真实依赖改两帧绘制同步）、loadedModels 改 shallowRef。交付内容：2 个源文件实现、OpenSpec
+                归档目录、2 个新 capability spec、Verify 报告、walkthrough 页面；按仓库惯例版本号
+                2.0.12→2.0.13（package.json/tauri.conf.json/Cargo.toml
+                三处同步）。仅提交本变更文件，保护 .gitignore 本地修改与工具配置目录等无关改动；origin/v2.0 不动。
+              targetBranch: v2.0
+            hotfix.build.execute:
+              checks:
+                - name: cargo check (src-tauri)
+                  note: 退出码0，增量检查2.39s，无警告级错误
+                  result: passed
+                - name: cargo build (src-tauri, debug 完整链接)
+                  note: 退出码29.30s 完整编译链接，确认 GetFocus/IsChild/FindWindowExW (user32) FFI 符号解析正常
+                  result: passed
+                - name: npm run build (vue-tsc --noEmit + vite build)
+                  note: 退出码0；类型检查通过，1607 modules 构建成功（既有 chunk>500kB 警告为存量问题，非本次引入）
+                  result: passed
+                - name: openspec validate --strict (fix-google-next-round-qa)
+                  note: design.md 补充根因结论后重新校验，退出码0
+                  result: passed
+                - name: 应用级手测：Google 多轮问答 + 侧边栏动画 + 模型切换回归
+                  note: 本环境无驱动 Tauri 原生窗口完成输入→回车→再输入交互的 GUI 自动化工具；已在 tasks.md 4.3 记录原因并交由用户在
+                    Verify 阶段手测
+                  result: not-run
+              event: build-complete
+            hotfix.open:
+              event: open-complete
+              requirementsEvidence:
+                ref: openspec/changes/fix-google-next-round-qa
+            hotfix.open.evidence:
+              contentHash: 1c20cabd45a36a99db2330092737132aaa508218485c72cc5369738b494b5485
+              ref: openspec/changes/fix-google-next-round-qa
+            hotfix.verify.report.evidence:
+              contentHash: df71570895c2f035cbbdb8296e0be93042e2e337ea1288da3d046c219c6bd2c2
+              ref: docs/superpowers/reports/2026-12-23-fix-google-next-round-qa-verify.md
+            hotfix.verify.run:
+              checks:
+                - name: cargo check (src-tauri, 守卫+导航重发+时序补强后复检)
+                  note: 退出码0，增量2.39s
+                  result: passed
+                - name: cargo build (src-tauri, debug 完整链接)
+                  note: Verify 阶段复跑，退出码0（16.36s），user32 FFI 符号链接正常
+                  result: passed
+                - name: npm run build (vue-tsc --noEmit + vite build)
+                  note: Verify 阶段复跑，退出码0（6.18s），1607 modules
+                  result: passed
+                - name: openspec validate --strict
+                  note: 退出码0；tasks 12/12 完成
+                  result: passed
+                - name: 应用级手测（Google 多轮问答 + Alt+Tab 续打 + 侧边栏动画 + 模型切换回归）
+                  note: 环境无 GUI 自动化手段；按已批准任务4.3条款记录原因并交由用户在归档确认前手测
+                  result: not-run
+                - name: 独立代码审查
+                  note: hotfix 预设 review_mode=off 按配置跳过；Verify 整合审查由当前会话完成（结论见
+                    verification-report.md）
+                  result: not-run
+              event: verification-ready
+              verificationReport: docs/superpowers/reports/2026-12-23-fix-google-next-round-qa-verify.md
+        inputHash: 708175a2053f15d682ba4ce1960f26b81498308479b5ddeb0cfbf6271933d729
+        outcome:
+          actionId: fix-google-next-round-qa:8
+          attempt: 1
+          claimToken: portable-fc1d41eb971bf1d2e78874ec30e9ca3f1dc15b00334828c07993ef54b77e3bf5
+          inputHash: 708175a2053f15d682ba4ce1960f26b81498308479b5ddeb0cfbf6271933d729
+          outcomeId: e2032b4d-b7b3-490c-92fb-55e19230214a
+          output:
+            baseCommit: c2e98aeedaad61d985e93efd7df389a753c38ad6
+            deliveryAction: local
+            deliveryPaths:
+              - src-tauri/src/commands.rs
+              - src/App.vue
+            targetBranch: v2.0
+            verifiedBranch: v2.0
+          status: succeeded
+        protocolVersion: 1
+        receipts:
+          - hash: f143a328d51c90e112114ccc739ac3284ab8326e08ace1dd284492bc07413b47
+            outcomeId: e2032b4d-b7b3-490c-92fb-55e19230214a
+        reconciliations: []
+        ref: classic-archive-preflight
+        requiredCapabilities: []
+        retry: manual
+        runId: fix-google-next-round-qa
+        status: succeeded
+        stepId: hotfix.archive.preflight
+        type: call_tool
+      - attempt: 1
+        claim:
+          executorId: comet-classic-archive
+          token: portable-e57dc8e0389d6dd34ccd21e6592e951445ddb07856e57e4e1e6343308fd0d011
+        executionOrigin:
+          workflow:
+            hash: 919a5c20169cd396011d40bf1a03b9ad444f4b344df269f12bc0cffd327861ce
+            id: comet-classic-hotfix
+            version: "2"
+        id: fix-google-next-round-qa:9
+        input:
+          input:
+            change: fix-google-next-round-qa
+            changeDir: openspec/changes/fix-google-next-round-qa
+            workspaceBaseline:
+              ref: ef24133a-e746-4d38-b5a9-8141b1e96079
+          outputs:
+            hotfix.archive.confirm:
+              choice: local
+              proposal:
+                input:
+                  change: fix-google-next-round-qa
+                  changeDir: openspec/changes/fix-google-next-round-qa
+                  workspaceBaseline:
+                    ref: ef24133a-e746-4d38-b5a9-8141b1e96079
+                outputs:
+                  hotfix.archive.prepare:
+                    summary: 归档 fix-google-next-round-qa 并本地提交（不推送）：1) 修复 Google
+                      多轮问答失效——restore_webview_focus 增加 GetFocus/IsChild 焦点守卫防
+                      MoveFocus 抢占页内输入、每次跨文档导航重发 page-loaded 恢复焦点路径；2)
+                      流畅度优化——侧边栏动画 rAF+变化检测+transitionend 终态同步、消除切换路径 ≥260ms
+                      固定等待（200ms 真实依赖改两帧绘制同步）、loadedModels 改 shallowRef。交付内容：2
+                      个源文件实现、OpenSpec 归档目录、2 个新 capability spec、Verify
+                      报告、walkthrough 页面；按仓库惯例版本号
+                      2.0.12→2.0.13（package.json/tauri.conf.json/Cargo.toml
+                      三处同步）。仅提交本变更文件，保护 .gitignore 本地修改与工具配置目录等无关改动；origin/v2.0
+                      不动。
+                    targetBranch: v2.0
+            hotfix.archive.preflight:
+              baseCommit: c2e98aeedaad61d985e93efd7df389a753c38ad6
+              deliveryAction: local
+              deliveryPaths:
+                - src-tauri/src/commands.rs
+                - src/App.vue
+              targetBranch: v2.0
+              verifiedBranch: v2.0
+            hotfix.archive.prepare:
+              summary: 归档 fix-google-next-round-qa 并本地提交（不推送）：1) 修复 Google
+                多轮问答失效——restore_webview_focus 增加 GetFocus/IsChild 焦点守卫防
+                MoveFocus 抢占页内输入、每次跨文档导航重发 page-loaded 恢复焦点路径；2) 流畅度优化——侧边栏动画
+                rAF+变化检测+transitionend 终态同步、消除切换路径 ≥260ms 固定等待（200ms
+                真实依赖改两帧绘制同步）、loadedModels 改 shallowRef。交付内容：2 个源文件实现、OpenSpec
+                归档目录、2 个新 capability spec、Verify 报告、walkthrough 页面；按仓库惯例版本号
+                2.0.12→2.0.13（package.json/tauri.conf.json/Cargo.toml
+                三处同步）。仅提交本变更文件，保护 .gitignore 本地修改与工具配置目录等无关改动；origin/v2.0 不动。
+              targetBranch: v2.0
+            hotfix.build.execute:
+              checks:
+                - name: cargo check (src-tauri)
+                  note: 退出码0，增量检查2.39s，无警告级错误
+                  result: passed
+                - name: cargo build (src-tauri, debug 完整链接)
+                  note: 退出码29.30s 完整编译链接，确认 GetFocus/IsChild/FindWindowExW (user32) FFI 符号解析正常
+                  result: passed
+                - name: npm run build (vue-tsc --noEmit + vite build)
+                  note: 退出码0；类型检查通过，1607 modules 构建成功（既有 chunk>500kB 警告为存量问题，非本次引入）
+                  result: passed
+                - name: openspec validate --strict (fix-google-next-round-qa)
+                  note: design.md 补充根因结论后重新校验，退出码0
+                  result: passed
+                - name: 应用级手测：Google 多轮问答 + 侧边栏动画 + 模型切换回归
+                  note: 本环境无驱动 Tauri 原生窗口完成输入→回车→再输入交互的 GUI 自动化工具；已在 tasks.md 4.3 记录原因并交由用户在
+                    Verify 阶段手测
+                  result: not-run
+              event: build-complete
+            hotfix.open:
+              event: open-complete
+              requirementsEvidence:
+                ref: openspec/changes/fix-google-next-round-qa
+            hotfix.open.evidence:
+              contentHash: 1c20cabd45a36a99db2330092737132aaa508218485c72cc5369738b494b5485
+              ref: openspec/changes/fix-google-next-round-qa
+            hotfix.verify.report.evidence:
+              contentHash: df71570895c2f035cbbdb8296e0be93042e2e337ea1288da3d046c219c6bd2c2
+              ref: docs/superpowers/reports/2026-12-23-fix-google-next-round-qa-verify.md
+            hotfix.verify.run:
+              checks:
+                - name: cargo check (src-tauri, 守卫+导航重发+时序补强后复检)
+                  note: 退出码0，增量2.39s
+                  result: passed
+                - name: cargo build (src-tauri, debug 完整链接)
+                  note: Verify 阶段复跑，退出码0（16.36s），user32 FFI 符号链接正常
+                  result: passed
+                - name: npm run build (vue-tsc --noEmit + vite build)
+                  note: Verify 阶段复跑，退出码0（6.18s），1607 modules
+                  result: passed
+                - name: openspec validate --strict
+                  note: 退出码0；tasks 12/12 完成
+                  result: passed
+                - name: 应用级手测（Google 多轮问答 + Alt+Tab 续打 + 侧边栏动画 + 模型切换回归）
+                  note: 环境无 GUI 自动化手段；按已批准任务4.3条款记录原因并交由用户在归档确认前手测
+                  result: not-run
+                - name: 独立代码审查
+                  note: hotfix 预设 review_mode=off 按配置跳过；Verify 整合审查由当前会话完成（结论见
+                    verification-report.md）
+                  result: not-run
+              event: verification-ready
+              verificationReport: docs/superpowers/reports/2026-12-23-fix-google-next-round-qa-verify.md
+        inputHash: bcffd6c11607be2c44e6614cc42f21fea0064614c4bedd8d984f9a7a34c87719
+        outcome:
+          actionId: fix-google-next-round-qa:9
+          artifacts: []
+          attempt: 1
+          claimToken: portable-e57dc8e0389d6dd34ccd21e6592e951445ddb07856e57e4e1e6343308fd0d011
+          inputHash: bcffd6c11607be2c44e6614cc42f21fea0064614c4bedd8d984f9a7a34c87719
+          outcomeId: 57ba85db-7ade-4189-9b74-b11d870d0b7e
+          output:
+            archiveDirectory: openspec/changes/archive/2026-12-23-fix-google-next-round-qa
+          status: succeeded
+        protocolVersion: 1
+        receipts:
+          - hash: 93693255205c368980b0c622a7a2e593f2ad2ae7b27b38b56b0c57ea6bcc6137
+            outcomeId: 57ba85db-7ade-4189-9b74-b11d870d0b7e
+        reconciliations: []
+        ref: classic-archive
+        requiredCapabilities: []
+        retry: manual
+        runId: fix-google-next-round-qa
+        status: succeeded
+        stepId: hotfix.archive.execute
+        type: call_tool
+      - attempt: 1
+        id: fix-google-next-round-qa:10
+        input:
+          input:
+            change: fix-google-next-round-qa
+            changeDir: openspec/changes/fix-google-next-round-qa
+            workspaceBaseline:
+              ref: ef24133a-e746-4d38-b5a9-8141b1e96079
+          outputs:
+            hotfix.archive.confirm:
+              choice: local
+              proposal:
+                input:
+                  change: fix-google-next-round-qa
+                  changeDir: openspec/changes/fix-google-next-round-qa
+                  workspaceBaseline:
+                    ref: ef24133a-e746-4d38-b5a9-8141b1e96079
+                outputs:
+                  hotfix.archive.prepare:
+                    summary: 归档 fix-google-next-round-qa 并本地提交（不推送）：1) 修复 Google
+                      多轮问答失效——restore_webview_focus 增加 GetFocus/IsChild 焦点守卫防
+                      MoveFocus 抢占页内输入、每次跨文档导航重发 page-loaded 恢复焦点路径；2)
+                      流畅度优化——侧边栏动画 rAF+变化检测+transitionend 终态同步、消除切换路径 ≥260ms
+                      固定等待（200ms 真实依赖改两帧绘制同步）、loadedModels 改 shallowRef。交付内容：2
+                      个源文件实现、OpenSpec 归档目录、2 个新 capability spec、Verify
+                      报告、walkthrough 页面；按仓库惯例版本号
+                      2.0.12→2.0.13（package.json/tauri.conf.json/Cargo.toml
+                      三处同步）。仅提交本变更文件，保护 .gitignore 本地修改与工具配置目录等无关改动；origin/v2.0
+                      不动。
+                    targetBranch: v2.0
+            hotfix.archive.execute:
+              archiveDirectory: openspec/changes/archive/2026-12-23-fix-google-next-round-qa
+            hotfix.archive.preflight:
+              baseCommit: c2e98aeedaad61d985e93efd7df389a753c38ad6
+              deliveryAction: local
+              deliveryPaths:
+                - src-tauri/src/commands.rs
+                - src/App.vue
+              targetBranch: v2.0
+              verifiedBranch: v2.0
+            hotfix.archive.prepare:
+              summary: 归档 fix-google-next-round-qa 并本地提交（不推送）：1) 修复 Google
+                多轮问答失效——restore_webview_focus 增加 GetFocus/IsChild 焦点守卫防
+                MoveFocus 抢占页内输入、每次跨文档导航重发 page-loaded 恢复焦点路径；2) 流畅度优化——侧边栏动画
+                rAF+变化检测+transitionend 终态同步、消除切换路径 ≥260ms 固定等待（200ms
+                真实依赖改两帧绘制同步）、loadedModels 改 shallowRef。交付内容：2 个源文件实现、OpenSpec
+                归档目录、2 个新 capability spec、Verify 报告、walkthrough 页面；按仓库惯例版本号
+                2.0.12→2.0.13（package.json/tauri.conf.json/Cargo.toml
+                三处同步）。仅提交本变更文件，保护 .gitignore 本地修改与工具配置目录等无关改动；origin/v2.0 不动。
+              targetBranch: v2.0
+            hotfix.build.execute:
+              checks:
+                - name: cargo check (src-tauri)
+                  note: 退出码0，增量检查2.39s，无警告级错误
+                  result: passed
+                - name: cargo build (src-tauri, debug 完整链接)
+                  note: 退出码29.30s 完整编译链接，确认 GetFocus/IsChild/FindWindowExW (user32) FFI 符号解析正常
+                  result: passed
+                - name: npm run build (vue-tsc --noEmit + vite build)
+                  note: 退出码0；类型检查通过，1607 modules 构建成功（既有 chunk>500kB 警告为存量问题，非本次引入）
+                  result: passed
+                - name: openspec validate --strict (fix-google-next-round-qa)
+                  note: design.md 补充根因结论后重新校验，退出码0
+                  result: passed
+                - name: 应用级手测：Google 多轮问答 + 侧边栏动画 + 模型切换回归
+                  note: 本环境无驱动 Tauri 原生窗口完成输入→回车→再输入交互的 GUI 自动化工具；已在 tasks.md 4.3 记录原因并交由用户在
+                    Verify 阶段手测
+                  result: not-run
+              event: build-complete
+            hotfix.open:
+              event: open-complete
+              requirementsEvidence:
+                ref: openspec/changes/fix-google-next-round-qa
+            hotfix.open.evidence:
+              contentHash: 1c20cabd45a36a99db2330092737132aaa508218485c72cc5369738b494b5485
+              ref: openspec/changes/fix-google-next-round-qa
+            hotfix.verify.report.evidence:
+              contentHash: df71570895c2f035cbbdb8296e0be93042e2e337ea1288da3d046c219c6bd2c2
+              ref: docs/superpowers/reports/2026-12-23-fix-google-next-round-qa-verify.md
+            hotfix.verify.run:
+              checks:
+                - name: cargo check (src-tauri, 守卫+导航重发+时序补强后复检)
+                  note: 退出码0，增量2.39s
+                  result: passed
+                - name: cargo build (src-tauri, debug 完整链接)
+                  note: Verify 阶段复跑，退出码0（16.36s），user32 FFI 符号链接正常
+                  result: passed
+                - name: npm run build (vue-tsc --noEmit + vite build)
+                  note: Verify 阶段复跑，退出码0（6.18s），1607 modules
+                  result: passed
+                - name: openspec validate --strict
+                  note: 退出码0；tasks 12/12 完成
+                  result: passed
+                - name: 应用级手测（Google 多轮问答 + Alt+Tab 续打 + 侧边栏动画 + 模型切换回归）
+                  note: 环境无 GUI 自动化手段；按已批准任务4.3条款记录原因并交由用户在归档确认前手测
+                  result: not-run
+                - name: 独立代码审查
+                  note: hotfix 预设 review_mode=off 按配置跳过；Verify 整合审查由当前会话完成（结论见
+                    verification-report.md）
+                  result: not-run
+              event: verification-ready
+              verificationReport: docs/superpowers/reports/2026-12-23-fix-google-next-round-qa-verify.md
+        inputHash: 799e6a728254944ad3ddcd0dbc573101552921d50b6c04f7bb1cdc52f8a0b4ac
+        protocolVersion: 1
+        receipts: []
+        reconciliations: []
+        ref: comet-archive
+        requiredCapabilities: []
+        retry: manual
+        runId: fix-google-next-round-qa
+        status: pending
+        stepId: hotfix.archive.deliver
+        type: invoke_skill
+    actionContexts:
+      fix-google-next-round-qa:1:
+        results: {}
+        sequence: 1
+      fix-google-next-round-qa:10:
+        results:
+          hotfix.archive.confirm:
+            sequence: 7
+            value:
+              choice: local
+              proposal:
+                input:
+                  change: fix-google-next-round-qa
+                  changeDir: openspec/changes/fix-google-next-round-qa
+                  workspaceBaseline:
+                    ref: ef24133a-e746-4d38-b5a9-8141b1e96079
+                outputs:
+                  hotfix.archive.prepare:
+                    summary: 归档 fix-google-next-round-qa 并本地提交（不推送）：1) 修复 Google
+                      多轮问答失效——restore_webview_focus 增加 GetFocus/IsChild 焦点守卫防
+                      MoveFocus 抢占页内输入、每次跨文档导航重发 page-loaded 恢复焦点路径；2)
+                      流畅度优化——侧边栏动画 rAF+变化检测+transitionend 终态同步、消除切换路径 ≥260ms
+                      固定等待（200ms 真实依赖改两帧绘制同步）、loadedModels 改 shallowRef。交付内容：2
+                      个源文件实现、OpenSpec 归档目录、2 个新 capability spec、Verify
+                      报告、walkthrough 页面；按仓库惯例版本号
+                      2.0.12→2.0.13（package.json/tauri.conf.json/Cargo.toml
+                      三处同步）。仅提交本变更文件，保护 .gitignore 本地修改与工具配置目录等无关改动；origin/v2.0
+                      不动。
+                    targetBranch: v2.0
+          hotfix.archive.execute:
+            sequence: 9
+            value:
+              archiveDirectory: openspec/changes/archive/2026-12-23-fix-google-next-round-qa
+          hotfix.archive.preflight:
+            sequence: 8
+            value:
+              baseCommit: c2e98aeedaad61d985e93efd7df389a753c38ad6
+              deliveryAction: local
+              deliveryPaths:
+                - src-tauri/src/commands.rs
+                - src/App.vue
+              targetBranch: v2.0
+              verifiedBranch: v2.0
+          hotfix.archive.prepare:
+            sequence: 6
+            value:
+              summary: 归档 fix-google-next-round-qa 并本地提交（不推送）：1) 修复 Google
+                多轮问答失效——restore_webview_focus 增加 GetFocus/IsChild 焦点守卫防
+                MoveFocus 抢占页内输入、每次跨文档导航重发 page-loaded 恢复焦点路径；2) 流畅度优化——侧边栏动画
+                rAF+变化检测+transitionend 终态同步、消除切换路径 ≥260ms 固定等待（200ms
+                真实依赖改两帧绘制同步）、loadedModels 改 shallowRef。交付内容：2 个源文件实现、OpenSpec
+                归档目录、2 个新 capability spec、Verify 报告、walkthrough 页面；按仓库惯例版本号
+                2.0.12→2.0.13（package.json/tauri.conf.json/Cargo.toml
+                三处同步）。仅提交本变更文件，保护 .gitignore 本地修改与工具配置目录等无关改动；origin/v2.0 不动。
+              targetBranch: v2.0
+          hotfix.build.execute:
+            sequence: 3
+            value:
+              checks:
+                - name: cargo check (src-tauri)
+                  note: 退出码0，增量检查2.39s，无警告级错误
+                  result: passed
+                - name: cargo build (src-tauri, debug 完整链接)
+                  note: 退出码29.30s 完整编译链接，确认 GetFocus/IsChild/FindWindowExW (user32) FFI 符号解析正常
+                  result: passed
+                - name: npm run build (vue-tsc --noEmit + vite build)
+                  note: 退出码0；类型检查通过，1607 modules 构建成功（既有 chunk>500kB 警告为存量问题，非本次引入）
+                  result: passed
+                - name: openspec validate --strict (fix-google-next-round-qa)
+                  note: design.md 补充根因结论后重新校验，退出码0
+                  result: passed
+                - name: 应用级手测：Google 多轮问答 + 侧边栏动画 + 模型切换回归
+                  note: 本环境无驱动 Tauri 原生窗口完成输入→回车→再输入交互的 GUI 自动化工具；已在 tasks.md 4.3 记录原因并交由用户在
+                    Verify 阶段手测
+                  result: not-run
+              event: build-complete
+          hotfix.open:
+            sequence: 1
+            value:
+              event: open-complete
+              requirementsEvidence:
+                ref: openspec/changes/fix-google-next-round-qa
+          hotfix.open.evidence:
+            sequence: 2
+            value:
+              contentHash: 1c20cabd45a36a99db2330092737132aaa508218485c72cc5369738b494b5485
+              ref: openspec/changes/fix-google-next-round-qa
+          hotfix.verify.report.evidence:
+            sequence: 5
+            value:
+              contentHash: df71570895c2f035cbbdb8296e0be93042e2e337ea1288da3d046c219c6bd2c2
+              ref: docs/superpowers/reports/2026-12-23-fix-google-next-round-qa-verify.md
+          hotfix.verify.run:
+            sequence: 4
+            value:
+              checks:
+                - name: cargo check (src-tauri, 守卫+导航重发+时序补强后复检)
+                  note: 退出码0，增量2.39s
+                  result: passed
+                - name: cargo build (src-tauri, debug 完整链接)
+                  note: Verify 阶段复跑，退出码0（16.36s），user32 FFI 符号链接正常
+                  result: passed
+                - name: npm run build (vue-tsc --noEmit + vite build)
+                  note: Verify 阶段复跑，退出码0（6.18s），1607 modules
+                  result: passed
+                - name: openspec validate --strict
+                  note: 退出码0；tasks 12/12 完成
+                  result: passed
+                - name: 应用级手测（Google 多轮问答 + Alt+Tab 续打 + 侧边栏动画 + 模型切换回归）
+                  note: 环境无 GUI 自动化手段；按已批准任务4.3条款记录原因并交由用户在归档确认前手测
+                  result: not-run
+                - name: 独立代码审查
+                  note: hotfix 预设 review_mode=off 按配置跳过；Verify 整合审查由当前会话完成（结论见
+                    verification-report.md）
+                  result: not-run
+              event: verification-ready
+              verificationReport: docs/superpowers/reports/2026-12-23-fix-google-next-round-qa-verify.md
+        sequence: 10
+      fix-google-next-round-qa:3:
+        results:
+          hotfix.open:
+            sequence: 1
+            value:
+              event: open-complete
+              requirementsEvidence:
+                ref: openspec/changes/fix-google-next-round-qa
+          hotfix.open.evidence:
+            sequence: 2
+            value:
+              contentHash: 1c20cabd45a36a99db2330092737132aaa508218485c72cc5369738b494b5485
+              ref: openspec/changes/fix-google-next-round-qa
+        sequence: 3
+      fix-google-next-round-qa:4:
+        results:
+          hotfix.build.execute:
+            sequence: 3
+            value:
+              checks:
+                - name: cargo check (src-tauri)
+                  note: 退出码0，增量检查2.39s，无警告级错误
+                  result: passed
+                - name: cargo build (src-tauri, debug 完整链接)
+                  note: 退出码29.30s 完整编译链接，确认 GetFocus/IsChild/FindWindowExW (user32) FFI 符号解析正常
+                  result: passed
+                - name: npm run build (vue-tsc --noEmit + vite build)
+                  note: 退出码0；类型检查通过，1607 modules 构建成功（既有 chunk>500kB 警告为存量问题，非本次引入）
+                  result: passed
+                - name: openspec validate --strict (fix-google-next-round-qa)
+                  note: design.md 补充根因结论后重新校验，退出码0
+                  result: passed
+                - name: 应用级手测：Google 多轮问答 + 侧边栏动画 + 模型切换回归
+                  note: 本环境无驱动 Tauri 原生窗口完成输入→回车→再输入交互的 GUI 自动化工具；已在 tasks.md 4.3 记录原因并交由用户在
+                    Verify 阶段手测
+                  result: not-run
+              event: build-complete
+          hotfix.open:
+            sequence: 1
+            value:
+              event: open-complete
+              requirementsEvidence:
+                ref: openspec/changes/fix-google-next-round-qa
+          hotfix.open.evidence:
+            sequence: 2
+            value:
+              contentHash: 1c20cabd45a36a99db2330092737132aaa508218485c72cc5369738b494b5485
+              ref: openspec/changes/fix-google-next-round-qa
+        sequence: 4
+      fix-google-next-round-qa:6:
+        results:
+          hotfix.build.execute:
+            sequence: 3
+            value:
+              checks:
+                - name: cargo check (src-tauri)
+                  note: 退出码0，增量检查2.39s，无警告级错误
+                  result: passed
+                - name: cargo build (src-tauri, debug 完整链接)
+                  note: 退出码29.30s 完整编译链接，确认 GetFocus/IsChild/FindWindowExW (user32) FFI 符号解析正常
+                  result: passed
+                - name: npm run build (vue-tsc --noEmit + vite build)
+                  note: 退出码0；类型检查通过，1607 modules 构建成功（既有 chunk>500kB 警告为存量问题，非本次引入）
+                  result: passed
+                - name: openspec validate --strict (fix-google-next-round-qa)
+                  note: design.md 补充根因结论后重新校验，退出码0
+                  result: passed
+                - name: 应用级手测：Google 多轮问答 + 侧边栏动画 + 模型切换回归
+                  note: 本环境无驱动 Tauri 原生窗口完成输入→回车→再输入交互的 GUI 自动化工具；已在 tasks.md 4.3 记录原因并交由用户在
+                    Verify 阶段手测
+                  result: not-run
+              event: build-complete
+          hotfix.open:
+            sequence: 1
+            value:
+              event: open-complete
+              requirementsEvidence:
+                ref: openspec/changes/fix-google-next-round-qa
+          hotfix.open.evidence:
+            sequence: 2
+            value:
+              contentHash: 1c20cabd45a36a99db2330092737132aaa508218485c72cc5369738b494b5485
+              ref: openspec/changes/fix-google-next-round-qa
+          hotfix.verify.report.evidence:
+            sequence: 5
+            value:
+              contentHash: df71570895c2f035cbbdb8296e0be93042e2e337ea1288da3d046c219c6bd2c2
+              ref: docs/superpowers/reports/2026-12-23-fix-google-next-round-qa-verify.md
+          hotfix.verify.run:
+            sequence: 4
+            value:
+              checks:
+                - name: cargo check (src-tauri, 守卫+导航重发+时序补强后复检)
+                  note: 退出码0，增量2.39s
+                  result: passed
+                - name: cargo build (src-tauri, debug 完整链接)
+                  note: Verify 阶段复跑，退出码0（16.36s），user32 FFI 符号链接正常
+                  result: passed
+                - name: npm run build (vue-tsc --noEmit + vite build)
+                  note: Verify 阶段复跑，退出码0（6.18s），1607 modules
+                  result: passed
+                - name: openspec validate --strict
+                  note: 退出码0；tasks 12/12 完成
+                  result: passed
+                - name: 应用级手测（Google 多轮问答 + Alt+Tab 续打 + 侧边栏动画 + 模型切换回归）
+                  note: 环境无 GUI 自动化手段；按已批准任务4.3条款记录原因并交由用户在归档确认前手测
+                  result: not-run
+                - name: 独立代码审查
+                  note: hotfix 预设 review_mode=off 按配置跳过；Verify 整合审查由当前会话完成（结论见
+                    verification-report.md）
+                  result: not-run
+              event: verification-ready
+              verificationReport: docs/superpowers/reports/2026-12-23-fix-google-next-round-qa-verify.md
+        sequence: 6
+      fix-google-next-round-qa:8:
+        results:
+          hotfix.archive.confirm:
+            sequence: 7
+            value:
+              choice: local
+              proposal:
+                input:
+                  change: fix-google-next-round-qa
+                  changeDir: openspec/changes/fix-google-next-round-qa
+                  workspaceBaseline:
+                    ref: ef24133a-e746-4d38-b5a9-8141b1e96079
+                outputs:
+                  hotfix.archive.prepare:
+                    summary: 归档 fix-google-next-round-qa 并本地提交（不推送）：1) 修复 Google
+                      多轮问答失效——restore_webview_focus 增加 GetFocus/IsChild 焦点守卫防
+                      MoveFocus 抢占页内输入、每次跨文档导航重发 page-loaded 恢复焦点路径；2)
+                      流畅度优化——侧边栏动画 rAF+变化检测+transitionend 终态同步、消除切换路径 ≥260ms
+                      固定等待（200ms 真实依赖改两帧绘制同步）、loadedModels 改 shallowRef。交付内容：2
+                      个源文件实现、OpenSpec 归档目录、2 个新 capability spec、Verify
+                      报告、walkthrough 页面；按仓库惯例版本号
+                      2.0.12→2.0.13（package.json/tauri.conf.json/Cargo.toml
+                      三处同步）。仅提交本变更文件，保护 .gitignore 本地修改与工具配置目录等无关改动；origin/v2.0
+                      不动。
+                    targetBranch: v2.0
+          hotfix.archive.prepare:
+            sequence: 6
+            value:
+              summary: 归档 fix-google-next-round-qa 并本地提交（不推送）：1) 修复 Google
+                多轮问答失效——restore_webview_focus 增加 GetFocus/IsChild 焦点守卫防
+                MoveFocus 抢占页内输入、每次跨文档导航重发 page-loaded 恢复焦点路径；2) 流畅度优化——侧边栏动画
+                rAF+变化检测+transitionend 终态同步、消除切换路径 ≥260ms 固定等待（200ms
+                真实依赖改两帧绘制同步）、loadedModels 改 shallowRef。交付内容：2 个源文件实现、OpenSpec
+                归档目录、2 个新 capability spec、Verify 报告、walkthrough 页面；按仓库惯例版本号
+                2.0.12→2.0.13（package.json/tauri.conf.json/Cargo.toml
+                三处同步）。仅提交本变更文件，保护 .gitignore 本地修改与工具配置目录等无关改动；origin/v2.0 不动。
+              targetBranch: v2.0
+          hotfix.build.execute:
+            sequence: 3
+            value:
+              checks:
+                - name: cargo check (src-tauri)
+                  note: 退出码0，增量检查2.39s，无警告级错误
+                  result: passed
+                - name: cargo build (src-tauri, debug 完整链接)
+                  note: 退出码29.30s 完整编译链接，确认 GetFocus/IsChild/FindWindowExW (user32) FFI 符号解析正常
+                  result: passed
+                - name: npm run build (vue-tsc --noEmit + vite build)
+                  note: 退出码0；类型检查通过，1607 modules 构建成功（既有 chunk>500kB 警告为存量问题，非本次引入）
+                  result: passed
+                - name: openspec validate --strict (fix-google-next-round-qa)
+                  note: design.md 补充根因结论后重新校验，退出码0
+                  result: passed
+                - name: 应用级手测：Google 多轮问答 + 侧边栏动画 + 模型切换回归
+                  note: 本环境无驱动 Tauri 原生窗口完成输入→回车→再输入交互的 GUI 自动化工具；已在 tasks.md 4.3 记录原因并交由用户在
+                    Verify 阶段手测
+                  result: not-run
+              event: build-complete
+          hotfix.open:
+            sequence: 1
+            value:
+              event: open-complete
+              requirementsEvidence:
+                ref: openspec/changes/fix-google-next-round-qa
+          hotfix.open.evidence:
+            sequence: 2
+            value:
+              contentHash: 1c20cabd45a36a99db2330092737132aaa508218485c72cc5369738b494b5485
+              ref: openspec/changes/fix-google-next-round-qa
+          hotfix.verify.report.evidence:
+            sequence: 5
+            value:
+              contentHash: df71570895c2f035cbbdb8296e0be93042e2e337ea1288da3d046c219c6bd2c2
+              ref: docs/superpowers/reports/2026-12-23-fix-google-next-round-qa-verify.md
+          hotfix.verify.run:
+            sequence: 4
+            value:
+              checks:
+                - name: cargo check (src-tauri, 守卫+导航重发+时序补强后复检)
+                  note: 退出码0，增量2.39s
+                  result: passed
+                - name: cargo build (src-tauri, debug 完整链接)
+                  note: Verify 阶段复跑，退出码0（16.36s），user32 FFI 符号链接正常
+                  result: passed
+                - name: npm run build (vue-tsc --noEmit + vite build)
+                  note: Verify 阶段复跑，退出码0（6.18s），1607 modules
+                  result: passed
+                - name: openspec validate --strict
+                  note: 退出码0；tasks 12/12 完成
+                  result: passed
+                - name: 应用级手测（Google 多轮问答 + Alt+Tab 续打 + 侧边栏动画 + 模型切换回归）
+                  note: 环境无 GUI 自动化手段；按已批准任务4.3条款记录原因并交由用户在归档确认前手测
+                  result: not-run
+                - name: 独立代码审查
+                  note: hotfix 预设 review_mode=off 按配置跳过；Verify 整合审查由当前会话完成（结论见
+                    verification-report.md）
+                  result: not-run
+              event: verification-ready
+              verificationReport: docs/superpowers/reports/2026-12-23-fix-google-next-round-qa-verify.md
+        sequence: 8
+      fix-google-next-round-qa:9:
+        results:
+          hotfix.archive.confirm:
+            sequence: 7
+            value:
+              choice: local
+              proposal:
+                input:
+                  change: fix-google-next-round-qa
+                  changeDir: openspec/changes/fix-google-next-round-qa
+                  workspaceBaseline:
+                    ref: ef24133a-e746-4d38-b5a9-8141b1e96079
+                outputs:
+                  hotfix.archive.prepare:
+                    summary: 归档 fix-google-next-round-qa 并本地提交（不推送）：1) 修复 Google
+                      多轮问答失效——restore_webview_focus 增加 GetFocus/IsChild 焦点守卫防
+                      MoveFocus 抢占页内输入、每次跨文档导航重发 page-loaded 恢复焦点路径；2)
+                      流畅度优化——侧边栏动画 rAF+变化检测+transitionend 终态同步、消除切换路径 ≥260ms
+                      固定等待（200ms 真实依赖改两帧绘制同步）、loadedModels 改 shallowRef。交付内容：2
+                      个源文件实现、OpenSpec 归档目录、2 个新 capability spec、Verify
+                      报告、walkthrough 页面；按仓库惯例版本号
+                      2.0.12→2.0.13（package.json/tauri.conf.json/Cargo.toml
+                      三处同步）。仅提交本变更文件，保护 .gitignore 本地修改与工具配置目录等无关改动；origin/v2.0
+                      不动。
+                    targetBranch: v2.0
+          hotfix.archive.preflight:
+            sequence: 8
+            value:
+              baseCommit: c2e98aeedaad61d985e93efd7df389a753c38ad6
+              deliveryAction: local
+              deliveryPaths:
+                - src-tauri/src/commands.rs
+                - src/App.vue
+              targetBranch: v2.0
+              verifiedBranch: v2.0
+          hotfix.archive.prepare:
+            sequence: 6
+            value:
+              summary: 归档 fix-google-next-round-qa 并本地提交（不推送）：1) 修复 Google
+                多轮问答失效——restore_webview_focus 增加 GetFocus/IsChild 焦点守卫防
+                MoveFocus 抢占页内输入、每次跨文档导航重发 page-loaded 恢复焦点路径；2) 流畅度优化——侧边栏动画
+                rAF+变化检测+transitionend 终态同步、消除切换路径 ≥260ms 固定等待（200ms
+                真实依赖改两帧绘制同步）、loadedModels 改 shallowRef。交付内容：2 个源文件实现、OpenSpec
+                归档目录、2 个新 capability spec、Verify 报告、walkthrough 页面；按仓库惯例版本号
+                2.0.12→2.0.13（package.json/tauri.conf.json/Cargo.toml
+                三处同步）。仅提交本变更文件，保护 .gitignore 本地修改与工具配置目录等无关改动；origin/v2.0 不动。
+              targetBranch: v2.0
+          hotfix.build.execute:
+            sequence: 3
+            value:
+              checks:
+                - name: cargo check (src-tauri)
+                  note: 退出码0，增量检查2.39s，无警告级错误
+                  result: passed
+                - name: cargo build (src-tauri, debug 完整链接)
+                  note: 退出码29.30s 完整编译链接，确认 GetFocus/IsChild/FindWindowExW (user32) FFI 符号解析正常
+                  result: passed
+                - name: npm run build (vue-tsc --noEmit + vite build)
+                  note: 退出码0；类型检查通过，1607 modules 构建成功（既有 chunk>500kB 警告为存量问题，非本次引入）
+                  result: passed
+                - name: openspec validate --strict (fix-google-next-round-qa)
+                  note: design.md 补充根因结论后重新校验，退出码0
+                  result: passed
+                - name: 应用级手测：Google 多轮问答 + 侧边栏动画 + 模型切换回归
+                  note: 本环境无驱动 Tauri 原生窗口完成输入→回车→再输入交互的 GUI 自动化工具；已在 tasks.md 4.3 记录原因并交由用户在
+                    Verify 阶段手测
+                  result: not-run
+              event: build-complete
+          hotfix.open:
+            sequence: 1
+            value:
+              event: open-complete
+              requirementsEvidence:
+                ref: openspec/changes/fix-google-next-round-qa
+          hotfix.open.evidence:
+            sequence: 2
+            value:
+              contentHash: 1c20cabd45a36a99db2330092737132aaa508218485c72cc5369738b494b5485
+              ref: openspec/changes/fix-google-next-round-qa
+          hotfix.verify.report.evidence:
+            sequence: 5
+            value:
+              contentHash: df71570895c2f035cbbdb8296e0be93042e2e337ea1288da3d046c219c6bd2c2
+              ref: docs/superpowers/reports/2026-12-23-fix-google-next-round-qa-verify.md
+          hotfix.verify.run:
+            sequence: 4
+            value:
+              checks:
+                - name: cargo check (src-tauri, 守卫+导航重发+时序补强后复检)
+                  note: 退出码0，增量2.39s
+                  result: passed
+                - name: cargo build (src-tauri, debug 完整链接)
+                  note: Verify 阶段复跑，退出码0（16.36s），user32 FFI 符号链接正常
+                  result: passed
+                - name: npm run build (vue-tsc --noEmit + vite build)
+                  note: Verify 阶段复跑，退出码0（6.18s），1607 modules
+                  result: passed
+                - name: openspec validate --strict
+                  note: 退出码0；tasks 12/12 完成
+                  result: passed
+                - name: 应用级手测（Google 多轮问答 + Alt+Tab 续打 + 侧边栏动画 + 模型切换回归）
+                  note: 环境无 GUI 自动化手段；按已批准任务4.3条款记录原因并交由用户在归档确认前手测
+                  result: not-run
+                - name: 独立代码审查
+                  note: hotfix 预设 review_mode=off 按配置跳过；Verify 整合审查由当前会话完成（结论见
+                    verification-report.md）
+                  result: not-run
+              event: verification-ready
+              verificationReport: docs/superpowers/reports/2026-12-23-fix-google-next-round-qa-verify.md
+        sequence: 9
+    waits:
+      - id: fix-google-next-round-qa:7
+        stepId: hotfix.archive.confirm
+        sequence: 7
+        status: resolved
+        proposal:
+          input:
+            change: fix-google-next-round-qa
+            changeDir: openspec/changes/fix-google-next-round-qa
+            workspaceBaseline:
+              ref: ef24133a-e746-4d38-b5a9-8141b1e96079
+          outputs:
+            hotfix.archive.prepare:
+              summary: 归档 fix-google-next-round-qa 并本地提交（不推送）：1) 修复 Google
+                多轮问答失效——restore_webview_focus 增加 GetFocus/IsChild 焦点守卫防
+                MoveFocus 抢占页内输入、每次跨文档导航重发 page-loaded 恢复焦点路径；2) 流畅度优化——侧边栏动画
+                rAF+变化检测+transitionend 终态同步、消除切换路径 ≥260ms 固定等待（200ms
+                真实依赖改两帧绘制同步）、loadedModels 改 shallowRef。交付内容：2 个源文件实现、OpenSpec
+                归档目录、2 个新 capability spec、Verify 报告、walkthrough 页面；按仓库惯例版本号
+                2.0.12→2.0.13（package.json/tauri.conf.json/Cargo.toml
+                三处同步）。仅提交本变更文件，保护 .gitignore 本地修改与工具配置目录等无关改动；origin/v2.0 不动。
+              targetBranch: v2.0
+        proposalHash: 9db2afce1953d6f04f4ce004ec93ea7170890fe3f104f21914ca5c7ff6b73e5f
+        choices:
+          - local
+          - push
+          - pr
+          - reverify
+          - later
+        results:
+          hotfix.archive.prepare:
+            sequence: 6
+            value:
+              summary: 归档 fix-google-next-round-qa 并本地提交（不推送）：1) 修复 Google
+                多轮问答失效——restore_webview_focus 增加 GetFocus/IsChild 焦点守卫防
+                MoveFocus 抢占页内输入、每次跨文档导航重发 page-loaded 恢复焦点路径；2) 流畅度优化——侧边栏动画
+                rAF+变化检测+transitionend 终态同步、消除切换路径 ≥260ms 固定等待（200ms
+                真实依赖改两帧绘制同步）、loadedModels 改 shallowRef。交付内容：2 个源文件实现、OpenSpec
+                归档目录、2 个新 capability spec、Verify 报告、walkthrough 页面；按仓库惯例版本号
+                2.0.12→2.0.13（package.json/tauri.conf.json/Cargo.toml
+                三处同步）。仅提交本变更文件，保护 .gitignore 本地修改与工具配置目录等无关改动；origin/v2.0 不动。
+              targetBranch: v2.0
+          hotfix.build.execute:
+            sequence: 3
+            value:
+              checks:
+                - name: cargo check (src-tauri)
+                  note: 退出码0，增量检查2.39s，无警告级错误
+                  result: passed
+                - name: cargo build (src-tauri, debug 完整链接)
+                  note: 退出码29.30s 完整编译链接，确认 GetFocus/IsChild/FindWindowExW (user32) FFI 符号解析正常
+                  result: passed
+                - name: npm run build (vue-tsc --noEmit + vite build)
+                  note: 退出码0；类型检查通过，1607 modules 构建成功（既有 chunk>500kB 警告为存量问题，非本次引入）
+                  result: passed
+                - name: openspec validate --strict (fix-google-next-round-qa)
+                  note: design.md 补充根因结论后重新校验，退出码0
+                  result: passed
+                - name: 应用级手测：Google 多轮问答 + 侧边栏动画 + 模型切换回归
+                  note: 本环境无驱动 Tauri 原生窗口完成输入→回车→再输入交互的 GUI 自动化工具；已在 tasks.md 4.3 记录原因并交由用户在
+                    Verify 阶段手测
+                  result: not-run
+              event: build-complete
+          hotfix.open:
+            sequence: 1
+            value:
+              event: open-complete
+              requirementsEvidence:
+                ref: openspec/changes/fix-google-next-round-qa
+          hotfix.open.evidence:
+            sequence: 2
+            value:
+              contentHash: 1c20cabd45a36a99db2330092737132aaa508218485c72cc5369738b494b5485
+              ref: openspec/changes/fix-google-next-round-qa
+          hotfix.verify.report.evidence:
+            sequence: 5
+            value:
+              contentHash: df71570895c2f035cbbdb8296e0be93042e2e337ea1288da3d046c219c6bd2c2
+              ref: docs/superpowers/reports/2026-12-23-fix-google-next-round-qa-verify.md
+          hotfix.verify.run:
+            sequence: 4
+            value:
+              checks:
+                - name: cargo check (src-tauri, 守卫+导航重发+时序补强后复检)
+                  note: 退出码0，增量2.39s
+                  result: passed
+                - name: cargo build (src-tauri, debug 完整链接)
+                  note: Verify 阶段复跑，退出码0（16.36s），user32 FFI 符号链接正常
+                  result: passed
+                - name: npm run build (vue-tsc --noEmit + vite build)
+                  note: Verify 阶段复跑，退出码0（6.18s），1607 modules
+                  result: passed
+                - name: openspec validate --strict
+                  note: 退出码0；tasks 12/12 完成
+                  result: passed
+                - name: 应用级手测（Google 多轮问答 + Alt+Tab 续打 + 侧边栏动画 + 模型切换回归）
+                  note: 环境无 GUI 自动化手段；按已批准任务4.3条款记录原因并交由用户在归档确认前手测
+                  result: not-run
+                - name: 独立代码审查
+                  note: hotfix 预设 review_mode=off 按配置跳过；Verify 整合审查由当前会话完成（结论见
+                    verification-report.md）
+                  result: not-run
+              event: verification-ready
+              verificationReport: docs/superpowers/reports/2026-12-23-fix-google-next-round-qa-verify.md
+        decision:
+          id: classic-archive-9db2afce1953d6f04f4ce004ec93ea7170890fe3f104f21914ca5c7ff6b73e5f-local
+          choice: local
+          proposalHash: 9db2afce1953d6f04f4ce004ec93ea7170890fe3f104f21914ca5c7ff6b73e5f
+    evidenceWaits:
+      - id: fix-google-next-round-qa:2
+        stepId: hotfix.open.evidence
+        sequence: 2
+        kind: classic-open-artifacts
+        status: resolved
+        results:
+          hotfix.open:
+            sequence: 1
+            value:
+              event: open-complete
+              requirementsEvidence:
+                ref: openspec/changes/fix-google-next-round-qa
+        receipt:
+          ref: openspec/changes/fix-google-next-round-qa
+          contentHash: 1c20cabd45a36a99db2330092737132aaa508218485c72cc5369738b494b5485
+          submissionId: f017661b-60f9-4ba9-bf42-09521668d5a4
+      - id: fix-google-next-round-qa:5
+        stepId: hotfix.verify.report.evidence
+        sequence: 5
+        kind: classic-verification-report
+        status: resolved
+        results:
+          hotfix.build.execute:
+            sequence: 3
+            value:
+              checks:
+                - name: cargo check (src-tauri)
+                  note: 退出码0，增量检查2.39s，无警告级错误
+                  result: passed
+                - name: cargo build (src-tauri, debug 完整链接)
+                  note: 退出码29.30s 完整编译链接，确认 GetFocus/IsChild/FindWindowExW (user32) FFI 符号解析正常
+                  result: passed
+                - name: npm run build (vue-tsc --noEmit + vite build)
+                  note: 退出码0；类型检查通过，1607 modules 构建成功（既有 chunk>500kB 警告为存量问题，非本次引入）
+                  result: passed
+                - name: openspec validate --strict (fix-google-next-round-qa)
+                  note: design.md 补充根因结论后重新校验，退出码0
+                  result: passed
+                - name: 应用级手测：Google 多轮问答 + 侧边栏动画 + 模型切换回归
+                  note: 本环境无驱动 Tauri 原生窗口完成输入→回车→再输入交互的 GUI 自动化工具；已在 tasks.md 4.3 记录原因并交由用户在
+                    Verify 阶段手测
+                  result: not-run
+              event: build-complete
+          hotfix.open:
+            sequence: 1
+            value:
+              event: open-complete
+              requirementsEvidence:
+                ref: openspec/changes/fix-google-next-round-qa
+          hotfix.open.evidence:
+            sequence: 2
+            value:
+              contentHash: 1c20cabd45a36a99db2330092737132aaa508218485c72cc5369738b494b5485
+              ref: openspec/changes/fix-google-next-round-qa
+          hotfix.verify.run:
+            sequence: 4
+            value:
+              checks:
+                - name: cargo check (src-tauri, 守卫+导航重发+时序补强后复检)
+                  note: 退出码0，增量2.39s
+                  result: passed
+                - name: cargo build (src-tauri, debug 完整链接)
+                  note: Verify 阶段复跑，退出码0（16.36s），user32 FFI 符号链接正常
+                  result: passed
+                - name: npm run build (vue-tsc --noEmit + vite build)
+                  note: Verify 阶段复跑，退出码0（6.18s），1607 modules
+                  result: passed
+                - name: openspec validate --strict
+                  note: 退出码0；tasks 12/12 完成
+                  result: passed
+                - name: 应用级手测（Google 多轮问答 + Alt+Tab 续打 + 侧边栏动画 + 模型切换回归）
+                  note: 环境无 GUI 自动化手段；按已批准任务4.3条款记录原因并交由用户在归档确认前手测
+                  result: not-run
+                - name: 独立代码审查
+                  note: hotfix 预设 review_mode=off 按配置跳过；Verify 整合审查由当前会话完成（结论见
+                    verification-report.md）
+                  result: not-run
+              event: verification-ready
+              verificationReport: docs/superpowers/reports/2026-12-23-fix-google-next-round-qa-verify.md
+        receipt:
+          ref: docs/superpowers/reports/2026-12-23-fix-google-next-round-qa-verify.md
+          contentHash: df71570895c2f035cbbdb8296e0be93042e2e337ea1288da3d046c219c6bd2c2
+          submissionId: 8eb574b5-f396-4480-ba29-b09d45234b00
+    ready: []
+    joins: {}
+    outputs:
+      hotfix.archive.confirm:
+        sequence: 7
+        value:
+          choice: local
+          proposal:
+            input:
+              change: fix-google-next-round-qa
+              changeDir: openspec/changes/fix-google-next-round-qa
+              workspaceBaseline:
+                ref: ef24133a-e746-4d38-b5a9-8141b1e96079
+            outputs:
+              hotfix.archive.prepare:
+                summary: 归档 fix-google-next-round-qa 并本地提交（不推送）：1) 修复 Google
+                  多轮问答失效——restore_webview_focus 增加 GetFocus/IsChild 焦点守卫防
+                  MoveFocus 抢占页内输入、每次跨文档导航重发 page-loaded 恢复焦点路径；2) 流畅度优化——侧边栏动画
+                  rAF+变化检测+transitionend 终态同步、消除切换路径 ≥260ms 固定等待（200ms
+                  真实依赖改两帧绘制同步）、loadedModels 改 shallowRef。交付内容：2 个源文件实现、OpenSpec
+                  归档目录、2 个新 capability spec、Verify 报告、walkthrough 页面；按仓库惯例版本号
+                  2.0.12→2.0.13（package.json/tauri.conf.json/Cargo.toml
+                  三处同步）。仅提交本变更文件，保护 .gitignore 本地修改与工具配置目录等无关改动；origin/v2.0 不动。
+                targetBranch: v2.0
+      hotfix.archive.execute:
+        sequence: 9
+        value:
+          archiveDirectory: openspec/changes/archive/2026-12-23-fix-google-next-round-qa
+      hotfix.archive.preflight:
+        sequence: 8
+        value:
+          baseCommit: c2e98aeedaad61d985e93efd7df389a753c38ad6
+          deliveryAction: local
+          deliveryPaths:
+            - src-tauri/src/commands.rs
+            - src/App.vue
+          targetBranch: v2.0
+          verifiedBranch: v2.0
+      hotfix.archive.prepare:
+        sequence: 6
+        value:
+          summary: 归档 fix-google-next-round-qa 并本地提交（不推送）：1) 修复 Google
+            多轮问答失效——restore_webview_focus 增加 GetFocus/IsChild 焦点守卫防 MoveFocus
+            抢占页内输入、每次跨文档导航重发 page-loaded 恢复焦点路径；2) 流畅度优化——侧边栏动画
+            rAF+变化检测+transitionend 终态同步、消除切换路径 ≥260ms 固定等待（200ms
+            真实依赖改两帧绘制同步）、loadedModels 改 shallowRef。交付内容：2 个源文件实现、OpenSpec 归档目录、2
+            个新 capability spec、Verify 报告、walkthrough 页面；按仓库惯例版本号
+            2.0.12→2.0.13（package.json/tauri.conf.json/Cargo.toml
+            三处同步）。仅提交本变更文件，保护 .gitignore 本地修改与工具配置目录等无关改动；origin/v2.0 不动。
+          targetBranch: v2.0
+      hotfix.build.execute:
+        sequence: 3
+        value:
+          checks:
+            - name: cargo check (src-tauri)
+              note: 退出码0，增量检查2.39s，无警告级错误
+              result: passed
+            - name: cargo build (src-tauri, debug 完整链接)
+              note: 退出码29.30s 完整编译链接，确认 GetFocus/IsChild/FindWindowExW (user32) FFI 符号解析正常
+              result: passed
+            - name: npm run build (vue-tsc --noEmit + vite build)
+              note: 退出码0；类型检查通过，1607 modules 构建成功（既有 chunk>500kB 警告为存量问题，非本次引入）
+              result: passed
+            - name: openspec validate --strict (fix-google-next-round-qa)
+              note: design.md 补充根因结论后重新校验，退出码0
+              result: passed
+            - name: 应用级手测：Google 多轮问答 + 侧边栏动画 + 模型切换回归
+              note: 本环境无驱动 Tauri 原生窗口完成输入→回车→再输入交互的 GUI 自动化工具；已在 tasks.md 4.3 记录原因并交由用户在
+                Verify 阶段手测
+              result: not-run
+          event: build-complete
+      hotfix.open:
+        sequence: 1
+        value:
+          event: open-complete
+          requirementsEvidence:
+            ref: openspec/changes/fix-google-next-round-qa
+      hotfix.open.evidence:
+        sequence: 2
+        value:
+          contentHash: 1c20cabd45a36a99db2330092737132aaa508218485c72cc5369738b494b5485
+          ref: openspec/changes/fix-google-next-round-qa
+      hotfix.verify.report.evidence:
+        sequence: 5
+        value:
+          contentHash: df71570895c2f035cbbdb8296e0be93042e2e337ea1288da3d046c219c6bd2c2
+          ref: docs/superpowers/reports/2026-12-23-fix-google-next-round-qa-verify.md
+      hotfix.verify.run:
+        sequence: 4
+        value:
+          checks:
+            - name: cargo check (src-tauri, 守卫+导航重发+时序补强后复检)
+              note: 退出码0，增量2.39s
+              result: passed
+            - name: cargo build (src-tauri, debug 完整链接)
+              note: Verify 阶段复跑，退出码0（16.36s），user32 FFI 符号链接正常
+              result: passed
+            - name: npm run build (vue-tsc --noEmit + vite build)
+              note: Verify 阶段复跑，退出码0（6.18s），1607 modules
+              result: passed
+            - name: openspec validate --strict
+              note: 退出码0；tasks 12/12 完成
+              result: passed
+            - name: 应用级手测（Google 多轮问答 + Alt+Tab 续打 + 侧边栏动画 + 模型切换回归）
+              note: 环境无 GUI 自动化手段；按已批准任务4.3条款记录原因并交由用户在归档确认前手测
+              result: not-run
+            - name: 独立代码审查
+              note: hotfix 预设 review_mode=off 按配置跳过；Verify 整合审查由当前会话完成（结论见
+                verification-report.md）
+              result: not-run
+          event: verification-ready
+          verificationReport: docs/superpowers/reports/2026-12-23-fix-google-next-round-qa-verify.md
+    children: []
+    lineage: []
+  sourceRevision: 16
+  sourceHash: e5a45b72e1701068e2e95a8c3247fd6390c2545afd5b34968e6e92f37752ac52
+direct_override: null
+handoff_context: null
+handoff_hash: null
+classic_profile: null
+classic_migration: null
+check_epoch: 5

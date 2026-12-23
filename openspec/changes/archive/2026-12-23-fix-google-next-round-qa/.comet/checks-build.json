@@ -1,0 +1,29 @@
+{
+  "checks": [
+    {
+      "name": "cargo check (src-tauri)",
+      "result": "passed",
+      "note": "退出码0，增量检查2.39s，无警告级错误"
+    },
+    {
+      "name": "cargo build (src-tauri, debug 完整链接)",
+      "result": "passed",
+      "note": "退出码29.30s 完整编译链接，确认 GetFocus/IsChild/FindWindowExW (user32) FFI 符号解析正常"
+    },
+    {
+      "name": "npm run build (vue-tsc --noEmit + vite build)",
+      "result": "passed",
+      "note": "退出码0；类型检查通过，1607 modules 构建成功（既有 chunk>500kB 警告为存量问题，非本次引入）"
+    },
+    {
+      "name": "openspec validate --strict (fix-google-next-round-qa)",
+      "result": "passed",
+      "note": "design.md 补充根因结论后重新校验，退出码0"
+    },
+    {
+      "name": "应用级手测：Google 多轮问答 + 侧边栏动画 + 模型切换回归",
+      "result": "not-run",
+      "note": "本环境无驱动 Tauri 原生窗口完成输入→回车→再输入交互的 GUI 自动化工具；已在 tasks.md 4.3 记录原因并交由用户在 Verify 阶段手测"
+    }
+  ]
+}

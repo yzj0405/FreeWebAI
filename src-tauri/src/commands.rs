@@ -5,7 +5,7 @@ use serde::{Serialize, Deserialize};
 use std::sync::atomic::{AtomicBool, Ordering};
 use std::sync::{Arc, LazyLock};
 use std::time::Duration;
-use std::collections::{HashSet, VecDeque};
+use std::collections::{HashMap, HashSet, VecDeque};
 use std::sync::Mutex as StdMutex;
 use tokio::sync::{Mutex as TokioMutex, oneshot};
 
@@ -93,6 +93,10 @@ fn unmark_page_loaded(label: &str) {
     if let Ok(mut set) = LOADED_PAGES.lock() {
         set.remove(label);
     }
+    // 容器句柄随 WebView 销毁一并移除，防止陈旧 HWND 被系统复用后误判焦点
+    if let Ok(mut map) = WEBVIEW_CONTAINERS.lock() {
+        map.remove(label);
+    }
 }
 
 /// 查询 WebView 页面是否已成功加载
@@ -109,6 +113,53 @@ fn clear_loaded_pages() {
     if let Ok(mut set) = LOADED_PAGES.lock() {
         set.clear();
     }
+    if let Ok(mut map) = WEBVIEW_CONTAINERS.lock() {
+        map.clear();
+    }
+}
+
+/// 模型 WebView 原生容器窗口登记：label → 容器 HWND（isize）。
+/// wry 为每个 WebView 在主窗口下创建类名为 WRY_WEBVIEW 的容器窗口，
+/// WebView2 的焦点子窗口都挂在其下；restore_webview_focus 用它做
+/// GetFocus/IsChild 焦点守卫（判断焦点是否已在此模型 WebView 内）。
+/// 创建 WebView 时登记，销毁时随 unmark_page_loaded/clear_loaded_pages 移除。
+static WEBVIEW_CONTAINERS: LazyLock<StdMutex<HashMap<String, isize>>> =
+    LazyLock::new(|| StdMutex::new(HashMap::new()));
+
+#[cfg(windows)]
+#[link(name = "user32")]
+extern "system" {
+    fn GetFocus() -> *mut std::ffi::c_void;
+    fn IsChild(hWndParent: *mut std::ffi::c_void, hWndChild: *mut std::ffi::c_void) -> i32;
+    fn FindWindowExW(
+        hwndParent: *mut std::ffi::c_void,
+        hwndChildAfter: *mut std::ffi::c_void,
+        lpszClass: *const u16,
+        lpszWindow: *const u16,
+    ) -> *mut std::ffi::c_void;
+}
+
+/// 枚举父窗口下类名为 WRY_WEBVIEW 的子窗口（wry 为每个 WebView 创建的容器）
+#[cfg(windows)]
+fn list_wry_containers(parent: isize) -> Vec<isize> {
+    let class: Vec<u16> = "WRY_WEBVIEW\0".encode_utf16().collect();
+    let mut out = Vec::new();
+    let mut cur: *mut std::ffi::c_void = std::ptr::null_mut();
+    unsafe {
+        loop {
+            cur = FindWindowExW(
+                parent as *mut std::ffi::c_void,
+                cur,
+                class.as_ptr(),
+                std::ptr::null(),
+            );
+            if cur.is_null() {
+                break;
+            }
+            out.push(cur as isize);
+        }
+    }
+    out
 }
 
 /// 在主线程上执行闭包并返回结果（通过 oneshot 通道同步）
@@ -553,9 +604,12 @@ pub async fn get_or_create_model_webview(
     });
 
     // 创建 WebView builder（配置可在任意线程完成）
-    // on_page_load 回调只做原子标记 + 加载登记，避免在 WebView2 COM 回调链内阻塞主线程消息泵
+    // on_page_load 回调只做原子标记 + 加载登记 + 轻量事件发射（spawn 异步执行），
+    // 避免在 WebView2 COM 回调链内阻塞主线程消息泵
     let webview_label = label.clone();
     let loaded_flag = loaded.clone();
+    let page_load_app = app.clone();
+    let nav_model_id = model_id.clone();
     let mut webview_builder = tauri::webview::WebviewBuilder::new(
         &label,
         tauri::WebviewUrl::External(webview_url),
@@ -564,9 +618,46 @@ pub async fn get_or_create_model_webview(
     .on_page_load(move |webview, payload| {
         use tauri::webview::PageLoadEvent;
         if payload.event() == PageLoadEvent::Finished {
-            // 仅设置原子标记 + 登记加载成功，不做任何其他 Tauri API 调用
+            let lbl = webview.label().to_string();
+            // 首次加载：标记后由轮询任务负责 show + 发射 page-loaded（先显示后通知）；
+            // 后续导航（Google 每次回车都是跨文档导航）重新发射事件，让前端重新武装
+            // 焦点恢复——此前 page-loaded 每个 WebView 只发一次，跨导航后键盘焦点
+            // 丢失没有任何恢复路径（多轮问答无法继续的根源之一）
+            let is_first_load = !page_is_loaded(&lbl);
             loaded_flag.store(true, Ordering::Relaxed);
-            mark_page_loaded(webview.label());
+            mark_page_loaded(&lbl);
+            if !is_first_load {
+                let app = page_load_app.clone();
+                let nav_model = nav_model_id.clone();
+                tauri::async_runtime::spawn(async move {
+                    // 仅当前目标模型（页面处于显示状态）时重新发射：
+                    // 后台/隐藏页面的导航事件会被前端按模型过滤，
+                    // 且绝不能把已隐藏的页面重新 show 出来
+                    if !is_current_model(&nav_model) {
+                        return;
+                    }
+                    // 与首载轮询同模式：先确保可见再发射（覆盖首载期间
+                    // 快速重定向产生第二个 Finished 的时序），主线程闭包执行
+                    let app2 = app.clone();
+                    let lbl2 = lbl.clone();
+                    let _ = run_on_main_thread(&app, move || {
+                        if let Some(main_win) = app2.get_window("main") {
+                            let webviews = main_win.webviews();
+                            for w in &webviews {
+                                if w.label() == lbl2 {
+                                    let _ = w.show();
+                                    break;
+                                }
+                            }
+                            if let Some(emit_win) = app2.get_webview_window("main") {
+                                let _ = emit_win.emit("webview:page-loaded", &lbl2);
+                            }
+                        }
+                        Ok::<(), String>(())
+                    })
+                    .await;
+                });
+            }
         }
     });
 
@@ -641,12 +732,32 @@ pub async fn get_or_create_model_webview(
             // 此闭包结束后，主线程消息泵恢复 → 系统广播可被处理
             run_on_main_thread(&app, {
                 let w = window.clone();
+                let cap_label = label.clone();
                 move || {
+                    // 创建前记录主窗口下已有的 WebView 容器（WRY_WEBVIEW 类），
+                    // 创建后取差集得到本 WebView 的容器 HWND——焦点守卫
+                    // （restore_webview_focus 的 GetFocus/IsChild）需要它
+                    #[cfg(windows)]
+                    let before = w
+                        .hwnd()
+                        .map(|h| list_wry_containers(h.0 as isize))
+                        .unwrap_or_default();
                     w.add_child(
                         webview_builder,
                         tauri::LogicalPosition::new(x, y),
                         tauri::LogicalSize::new(width, height),
                     ).map_err(|e| format!("创建 WebView 失败: {}", e))?;
+                    #[cfg(windows)]
+                    if let Ok(main_hwnd) = w.hwnd() {
+                        let after = list_wry_containers(main_hwnd.0 as isize);
+                        if let Some(&new_container) = after.iter().find(|c| !before.contains(c)) {
+                            if let Ok(mut map) = WEBVIEW_CONTAINERS.lock() {
+                                map.insert(cap_label, new_container);
+                            }
+                        }
+                    }
+                    #[cfg(not(windows))]
+                    let _ = cap_label;
                     Ok::<(), String>(())
                 }
             }).await?;
@@ -772,6 +883,26 @@ pub async fn restore_webview_focus(app: AppHandle) -> Result<(), String> {
     };
 
     run_on_main_thread(&app, move || {
+        // 焦点守卫：焦点已在此模型 WebView 内时跳过。
+        // WebView2 的 MoveFocus(PROGRAMMATIC) 会重新分配页内 DOM 焦点（恢复到
+        // 上次聚焦元素，若无则默认元素）——页面刚完成导航、"上次聚焦元素"过期时，
+        // 会把用户正输入的框抢走，导致后续输入/回车失效（Google 多轮问答失效根源）。
+        // GetFocus 只返回调用线程（主线程）的焦点窗口，必须在此闭包内调用。
+        #[cfg(windows)]
+        {
+            if let Ok(containers) = WEBVIEW_CONTAINERS.lock() {
+                if let Some(&container) = containers.get(&target) {
+                    unsafe {
+                        let focused = GetFocus();
+                        if !focused.is_null()
+                            && IsChild(container as *mut std::ffi::c_void, focused) != 0
+                        {
+                            return Ok::<(), String>(());
+                        }
+                    }
+                }
+            }
+        }
         let webviews = window.webviews();
         for w in &webviews {
             if w.label() == target {

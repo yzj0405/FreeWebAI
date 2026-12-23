@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { ref, computed, onMounted, onBeforeUnmount, nextTick } from 'vue'
+import { ref, shallowRef, computed, onMounted, onBeforeUnmount, nextTick } from 'vue'
 import { Setting, Minus, FullScreen, Close, DArrowLeft, DArrowRight, Loading, WarningFilled, Refresh } from '@element-plus/icons-vue'
 import { ElMessage } from 'element-plus'
 import { tauriAPI, type Model, type AppConfig, type UpdateInfo } from './utils/tauri-api'
@@ -85,6 +85,14 @@ function scheduleFocusRestore() {
   }, 200)
 }
 
+// 等待浏览器完成一次绘制提交。nextTick 只保证 DOM 更新，绘制还需至少一帧；
+// 用于替代旧的固定 setTimeout 等待（loading overlay 必须先于原生 WebView 绘制可见）
+function nextPaint() {
+  return new Promise<void>((resolve) => {
+    requestAnimationFrame(() => requestAnimationFrame(() => resolve()))
+  })
+}
+
 // WebView 页面加载事件监听器
 let unlistenPageLoaded: UnlistenFn | null = null
 let unlistenLoadFailed: UnlistenFn | null = null
@@ -95,7 +103,8 @@ let resizeTimer: ReturnType<typeof setTimeout> | null = null
 let unlistenResize: (() => void) | null = null
 
 // 已缓存的模型 ID 集合（插入顺序 = 最近使用顺序，用于镜像 Rust 端 LRU 容量限制）
-const loadedModels = ref<Map<string, boolean>>(new Map())
+// 仅作脚本层存在性镜像、不参与模板渲染：shallowRef 避免深层响应式的订阅开销
+const loadedModels = shallowRef<Map<string, boolean>>(new Map())
 // 与 Rust 端 MAX_CACHED_WEBVIEWS 保持一致
 const MAX_CACHED_WEBVIEWS = 5
 
@@ -188,8 +197,7 @@ async function doModelSwitch(model: Model, version: number) {
       await loadModelWithCache(model, version)
     } else {
       // 已缓存：先调整大小，再显示（无 loading 动画，瞬间完成）
-      // 先获取容器当前位置，确保 WebView 大小正确
-      await new Promise(resolve => setTimeout(resolve, 10))
+      // 直接获取容器当前位置（容器矩形不依赖过渡渲染，无需固定等待）
 
       // P0-4: 检查版本号
       if (loadVersion !== version) return
@@ -254,8 +262,9 @@ async function loadModelWithCache(model: Model, version?: number) {
 
   // 等待 Vue 渲染 loading overlay（确保 DOM 更新后再创建 WebView）
   await nextTick()
-  // 额外延迟确保 loading 动画可见（Rust 创建 WebView 后会隐藏它，原生层覆盖 DOM）
-  await new Promise(resolve => setTimeout(resolve, 200))
+  // 确保 loading 动画完成绘制（Rust 创建 WebView 后原生层会覆盖 DOM，
+  // overlay 必须先画出来）——用两帧绘制同步替代旧的固定 200ms 等待
+  await nextPaint()
 
   // P0-4: 检查版本号
   if (loadVersion !== myVersion) return
@@ -264,8 +273,7 @@ async function loadModelWithCache(model: Model, version?: number) {
   armSwitchTimers(myVersion)
 
   try {
-    // 等待 DOM 更新后获取容器位置
-    await new Promise(resolve => setTimeout(resolve, 50))
+    // 此时 DOM 已稳定（上方已等待绘制），直接获取容器位置
 
     // P0-4: 检查版本号
     if (loadVersion !== myVersion) return
@@ -390,24 +398,73 @@ async function toggleMaximize() {
 // 侧边栏视觉折叠状态（延迟切换，与 CSS 动画同步）
 const sidebarVisualCollapsed = ref(config.value?.sidebarCollapsed ?? false)
 
-// 侧边栏动画期间的 WebView 分步同步定时器
-let resizeAnimTimer: ReturnType<typeof setInterval> | null = null
+// 侧边栏动画期间的 WebView 分步同步（rAF 驱动）
+let resizeAnimRaf: number | null = null
+let resizeAnimSidebarEl: HTMLElement | null = null
+let resizeAnimEndHandler: ((e: TransitionEvent) => void) | null = null
 
-// 在 duration 毫秒内以约 30fps 分步调整 WebView 位置/大小，结束时精确对齐。
+// 停止动画循环；sync=true 时做一次终态精确对齐
+function stopWebviewResizeAnim(sync: boolean) {
+  if (resizeAnimRaf !== null) {
+    cancelAnimationFrame(resizeAnimRaf)
+    resizeAnimRaf = null
+  }
+  if (resizeAnimSidebarEl && resizeAnimEndHandler) {
+    resizeAnimSidebarEl.removeEventListener('transitionend', resizeAnimEndHandler)
+  }
+  resizeAnimSidebarEl = null
+  resizeAnimEndHandler = null
+  if (sync) resizeWebviewOnly()
+}
+
+// 动画期间按帧同步 WebView 位置/大小，结束时精确对齐。
 // 原生 WebView 层不参与 CSS 过渡，若只在动画结束后调整一次，
-// 动画过程中会出现 WebView 与侧边栏重叠/留缝、画面跳动（不优雅的根源）
+// 动画过程中会出现 WebView 与侧边栏重叠/留缝、画面跳动（不优雅的根源）。
+// 相比旧的 33ms setInterval：rAF 按显示帧节拍执行，且仅在矩形实际变化时
+// 才发送 IPC（变化检测），消除无条件高频 resize 调用与布局抖动
 function animateWebviewResize(duration: number) {
   if (!activeModel.value) return
-  if (resizeAnimTimer) clearInterval(resizeAnimTimer)
-  const start = performance.now()
-  resizeAnimTimer = setInterval(() => {
-    resizeWebviewOnly()
-    if (performance.now() - start >= duration) {
-      if (resizeAnimTimer) clearInterval(resizeAnimTimer)
-      resizeAnimTimer = null
-      resizeWebviewOnly() // 最终精确对齐
+  stopWebviewResizeAnim(false)
+  const deadline = performance.now() + duration
+  let lastKey = ''
+
+  const sidebarEl = document.querySelector<HTMLElement>('.sidebar')
+  if (sidebarEl) {
+    const onEnd = (e: TransitionEvent) => {
+      if (e.target === sidebarEl && e.propertyName === 'width') {
+        stopWebviewResizeAnim(true) // CSS 过渡结束：终态精确对齐
+      }
     }
-  }, 33)
+    sidebarEl.addEventListener('transitionend', onEnd)
+    resizeAnimSidebarEl = sidebarEl
+    resizeAnimEndHandler = onEnd
+  }
+
+  const step = () => {
+    resizeAnimRaf = null
+    if (!activeModel.value) {
+      stopWebviewResizeAnim(false)
+      return
+    }
+    if (performance.now() >= deadline) {
+      stopWebviewResizeAnim(true) // 兜底超时：终态精确对齐
+      return
+    }
+    const container = document.getElementById('webview-container')
+    if (container) {
+      const rect = container.getBoundingClientRect()
+      const key = `${Math.round(rect.left)},${Math.round(rect.top)},${Math.round(rect.width)},${Math.round(rect.height)}`
+      if (key !== lastKey) {
+        lastKey = key
+        // 不 await：帧间不被 IPC 往返阻塞；错误在终态同步时兜底
+        tauriAPI
+          .resizeModelWebview(activeModel.value.id, rect.left, rect.top, rect.width, rect.height)
+          .catch(() => {})
+      }
+    }
+    resizeAnimRaf = requestAnimationFrame(step)
+  }
+  resizeAnimRaf = requestAnimationFrame(step)
 }
 
 async function toggleSidebar() {
@@ -488,8 +545,6 @@ async function closeSettings() {
   if (isModelCached) {
     // 模型已缓存：直接恢复显示并调整大小（无需重新加载）
     try {
-      await new Promise(resolve => setTimeout(resolve, 10))
-      
       const container = document.getElementById('webview-container')
       if (container) {
         const rect = container.getBoundingClientRect()
@@ -538,15 +593,21 @@ onMounted(async () => {
     }
   })()
   
-  // 监听 WebView 页面真实加载完成事件（Rust on_page_load 回调，payload 携带 "webview-{id}" 标识）
+  // 监听 WebView 页面真实加载完成/导航完成事件（Rust on_page_load 回调，payload 携带 "webview-{id}" 标识）
   // 只处理当前正在加载/当前激活模型的事件，过滤被放弃的旧加载任务发出的过期事件，
   // 避免过期事件把界面误置为错误态（红色错误图标闪现的根源之一）
   unlistenPageLoaded = await listen<string>('webview:page-loaded', (event) => {
     const modelId = modelIdFromLabel(event.payload || '')
     if (modelId !== loadingModelId && modelId !== activeModel.value?.id) return
-    clearSwitchTimers()
-    modelSwitchState.value = 'idle'
-    // 页面加载完成，恢复焦点，可直接输入
+    // 仅当事件对应状态机当前目标（在途加载的模型；无在途加载时为激活模型）才推进
+    // 切换状态机。导航完成事件现在会重复发射（跨文档导航重新武装焦点恢复），
+    // 已完成切换后的再次导航只重新调度焦点恢复，不得误清其它在途加载的超时定时器
+    const stateTarget = loadingModelId ?? activeModel.value?.id
+    if (modelSwitchState.value !== 'idle' && modelId === stateTarget) {
+      clearSwitchTimers()
+      modelSwitchState.value = 'idle'
+    }
+    // 页面加载/导航完成，恢复焦点，可直接输入
     scheduleFocusRestore()
   })
 
@@ -603,7 +664,7 @@ async function handleSyncCloud(serverUrl: string) {
 onBeforeUnmount(() => {
   if (sidebarTimer) clearTimeout(sidebarTimer)
   if (resizeTimer) clearTimeout(resizeTimer)
-  if (resizeAnimTimer) clearInterval(resizeAnimTimer)
+  stopWebviewResizeAnim(false)
   if (focusRestoreTimer) clearTimeout(focusRestoreTimer)
   clearSwitchTimers()
   if (unlistenResize) unlistenResize()

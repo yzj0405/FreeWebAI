@@ -1,0 +1,44 @@
+{
+  "schema": "comet.classic.archive-manifest.v2",
+  "execution": {
+    "workflow": {
+      "id": "comet-classic-hotfix",
+      "version": "2",
+      "hash": "919a5c20169cd396011d40bf1a03b9ad444f4b344df269f12bc0cffd327861ce"
+    },
+    "runId": "fix-google-next-round-qa",
+    "actionId": "fix-google-next-round-qa:9",
+    "attempt": 1,
+    "inputHash": "bcffd6c11607be2c44e6614cc42f21fea0064614c4bedd8d984f9a7a34c87719",
+    "claimToken": "portable-e57dc8e0389d6dd34ccd21e6592e951445ddb07856e57e4e1e6343308fd0d011"
+  },
+  "activeRef": "openspec/changes/fix-google-next-round-qa",
+  "archiveRef": "openspec/changes/archive/2026-12-23-fix-google-next-round-qa",
+  "stateRef": "openspec/changes/archive/2026-12-23-fix-google-next-round-qa/comet-state.yaml",
+  "paths": [
+    "openspec/changes/archive/2026-12-23-fix-google-next-round-qa/.comet/archive-requirements.json",
+    "openspec/changes/archive/2026-12-23-fix-google-next-round-qa/.comet/checks-build.json",
+    "openspec/changes/archive/2026-12-23-fix-google-next-round-qa/.comet/checks-verify.json",
+    "openspec/changes/archive/2026-12-23-fix-google-next-round-qa/.openspec.yaml",
+    "openspec/changes/archive/2026-12-23-fix-google-next-round-qa/design.md",
+    "openspec/changes/archive/2026-12-23-fix-google-next-round-qa/proposal.md",
+    "openspec/changes/archive/2026-12-23-fix-google-next-round-qa/specs/model-page-focus-management/spec.md",
+    "openspec/changes/archive/2026-12-23-fix-google-next-round-qa/specs/ui-smoothness/spec.md",
+    "openspec/changes/archive/2026-12-23-fix-google-next-round-qa/tasks.md",
+    "openspec/changes/archive/2026-12-23-fix-google-next-round-qa/walkthrough.html",
+    "openspec/specs/model-page-focus-management/spec.md",
+    "openspec/specs/ui-smoothness/spec.md"
+  ],
+  "sourcePaths": [
+    "openspec/changes/fix-google-next-round-qa/.comet/archive-requirements.json",
+    "openspec/changes/fix-google-next-round-qa/.comet/checks-build.json",
+    "openspec/changes/fix-google-next-round-qa/.comet/checks-verify.json",
+    "openspec/changes/fix-google-next-round-qa/.openspec.yaml",
+    "openspec/changes/fix-google-next-round-qa/design.md",
+    "openspec/changes/fix-google-next-round-qa/proposal.md",
+    "openspec/changes/fix-google-next-round-qa/specs/model-page-focus-management/spec.md",
+    "openspec/changes/fix-google-next-round-qa/specs/ui-smoothness/spec.md",
+    "openspec/changes/fix-google-next-round-qa/tasks.md",
+    "openspec/changes/fix-google-next-round-qa/walkthrough.html"
+  ]
+}
